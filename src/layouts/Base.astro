@@ -7,7 +7,7 @@ const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -19,6 +19,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
   {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
 </head>
 <body>
@@ -26,8 +27,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <div class="wrap">
       <a class="logo" href="/">🌿 {SITE.title}</a>
       <nav>
-        <a href="/">Yazılar</a>
-        <a href="/hakkinda">Hakkında</a>
+        <a href="/">Articles</a>
+        <a href="/about">About</a>
       </nav>
     </div>
   </header>

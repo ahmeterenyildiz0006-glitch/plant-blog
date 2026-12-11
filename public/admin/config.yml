@@ -1,31 +1,29 @@
-﻿backend:
+backend:
   name: github
-  repo: KULLANICI_ADI/bitki-blog   # GitHub kullanÄ±cÄ± adÄ±nla deÄŸiÅŸtirilecek
+  repo: ahmeterenyildiz0006-glitch/plant-blog
   branch: main
 
 media_folder: public/images/uploads
 public_folder: /images/uploads
 
-locale: tr
-
 collections:
   - name: blog
-    label: YazÄ±lar
-    label_singular: YazÄ±
+    label: Articles
+    label_singular: Article
     folder: src/content/blog
     create: true
     slug: "{{slug}}"
     sortable_fields: [date, title]
-    summary: "{{title}} â€” {{date}}"
+    summary: "{{title}} — {{date}}"
     fields:
-      - { label: BaÅŸlÄ±k, name: title, widget: string }
-      - { label: KÄ±sa aÃ§Ä±klama, name: description, widget: text, hint: "Google'da ve kartlarda gÃ¶rÃ¼nÃ¼r (150 karakter civarÄ±)" }
-      - { label: Tarih, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
-      - label: Kategori
+      - { label: Title, name: title, widget: string }
+      - { label: Short description, name: description, widget: text, hint: "Shown on Google and on article cards (~150 characters)" }
+      - { label: Date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - label: Category
         name: category
         widget: select
-        options: ["Ä°Ã§ MekÃ¢n Bitkileri", "Sukulent & KaktÃ¼s", "BakÄ±m Rehberi", "BahÃ§e", "ÅifalÄ± Bitkiler"]
-      - { label: Kapak gÃ¶rseli, name: image, widget: image, required: false }
-      - { label: GÃ¶rsel aÃ§Ä±klamasÄ±, name: imageAlt, widget: string, required: false }
-      - { label: Taslak (yayÄ±nlama), name: draft, widget: boolean, default: false }
-      - { label: Ä°Ã§erik, name: body, widget: markdown }
+        options: ["Houseplants", "Succulents & Cacti", "Plant Care", "Gardening", "Herbs"]
+      - { label: Cover image, name: image, widget: image, required: false }
+      - { label: Image description (alt text), name: imageAlt, widget: string, required: false }
+      - { label: Draft (don't publish), name: draft, widget: boolean, default: false }
+      - { label: Body, name: body, widget: markdown }

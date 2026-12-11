@@ -13,9 +13,9 @@ export async function getStaticPaths() {
 const { name, posts } = Astro.props;
 ---
 <Base title={name}>
-  <section class="hero"><h1>{name}</h1><p>{posts.length} yazı</p></section>
+  <section class="hero"><h1>{name}</h1><p>{posts.length} {posts.length === 1 ? "article" : "articles"}</p></section>
   <section class="grid">
-    {posts.length === 0 && <p class="meta">Bu kategoride henüz yazı yok.</p>}
+    {posts.length === 0 && <p class="meta">No articles in this category yet.</p>}
     {posts.map((p) => (
       <a class="card" href={`/blog/${p.id}`}>
         {p.data.image ? <img src={p.data.image} alt={p.data.imageAlt ?? p.data.title} loading="lazy" /> : <div class="ph" />}

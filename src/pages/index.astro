@@ -1,17 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { SITE, slugify } from '../site';
+import { SITE, slugify, formatDate } from '../site';
 const posts = (await getCollection('blog', (p) => !p.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const fmt = (d: Date) => d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <Base>
   <section class="hero">
     <h1>{SITE.title}</h1>
     <p>{SITE.description}</p>
     <div class="chips">
-      {SITE.categories.map((c) => <a class="chip" href={`/kategori/${slugify(c)}`}>{c}</a>)}
+      {SITE.categories.map((c) => <a class="chip" href={`/category/${slugify(c)}`}>{c}</a>)}
     </div>
   </section>
   <section class="grid">
@@ -22,7 +21,7 @@ const fmt = (d: Date) => d.toLocaleDateString('tr-TR', { day: 'numeric', month: 
           <span class="cat">{p.data.category}</span>
           <h2>{p.data.title}</h2>
           <p>{p.data.description}</p>
-          <div class="meta" style="margin-top:10px">{fmt(p.data.date)}</div>
+          <div class="meta" style="margin-top:10px">{formatDate(p.data.date)}</div>
         </div>
       </a>
     ))}

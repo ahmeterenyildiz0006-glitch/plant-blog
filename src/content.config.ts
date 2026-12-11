@@ -8,7 +8,7 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string().default(''),
     date: z.coerce.date(),
-    category: z.string().default('Bakım Rehberi'),
+    category: z.string().default('Plant Care'),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     draft: z.boolean().default(false),
