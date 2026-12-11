@@ -1,6 +1,6 @@
-backend:
+﻿backend:
   name: github
-  repo: KULLANICI_ADI/bitki-blog   # GitHub kullanıcı adınla değiştirilecek
+  repo: KULLANICI_ADI/bitki-blog   # GitHub kullanÄ±cÄ± adÄ±nla deÄŸiÅŸtirilecek
   branch: main
 
 media_folder: public/images/uploads
@@ -10,22 +10,22 @@ locale: tr
 
 collections:
   - name: blog
-    label: Yazılar
-    label_singular: Yazı
+    label: YazÄ±lar
+    label_singular: YazÄ±
     folder: src/content/blog
     create: true
     slug: "{{slug}}"
     sortable_fields: [date, title]
-    summary: "{{title}} — {{date}}"
+    summary: "{{title}} â€” {{date}}"
     fields:
-      - { label: Başlık, name: title, widget: string }
-      - { label: Kısa açıklama, name: description, widget: text, hint: "Google'da ve kartlarda görünür (150 karakter civarı)" }
+      - { label: BaÅŸlÄ±k, name: title, widget: string }
+      - { label: KÄ±sa aÃ§Ä±klama, name: description, widget: text, hint: "Google'da ve kartlarda gÃ¶rÃ¼nÃ¼r (150 karakter civarÄ±)" }
       - { label: Tarih, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - label: Kategori
         name: category
         widget: select
-        options: ["İç Mekân Bitkileri", "Sukulent & Kaktüs", "Bakım Rehberi", "Bahçe", "Şifalı Bitkiler"]
-      - { label: Kapak görseli, name: image, widget: image, required: false }
-      - { label: Görsel açıklaması, name: imageAlt, widget: string, required: false }
-      - { label: Taslak (yayınlama), name: draft, widget: boolean, default: false }
-      - { label: İçerik, name: body, widget: markdown }
+        options: ["Ä°Ã§ MekÃ¢n Bitkileri", "Sukulent & KaktÃ¼s", "BakÄ±m Rehberi", "BahÃ§e", "ÅifalÄ± Bitkiler"]
+      - { label: Kapak gÃ¶rseli, name: image, widget: image, required: false }
+      - { label: GÃ¶rsel aÃ§Ä±klamasÄ±, name: imageAlt, widget: string, required: false }
+      - { label: Taslak (yayÄ±nlama), name: draft, widget: boolean, default: false }
+      - { label: Ä°Ã§erik, name: body, widget: markdown }
