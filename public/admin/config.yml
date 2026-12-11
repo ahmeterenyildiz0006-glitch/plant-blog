@@ -1,0 +1,31 @@
+backend:
+  name: github
+  repo: KULLANICI_ADI/bitki-blog   # GitHub kullanıcı adınla değiştirilecek
+  branch: main
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+locale: tr
+
+collections:
+  - name: blog
+    label: Yazılar
+    label_singular: Yazı
+    folder: src/content/blog
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} — {{date}}"
+    fields:
+      - { label: Başlık, name: title, widget: string }
+      - { label: Kısa açıklama, name: description, widget: text, hint: "Google'da ve kartlarda görünür (150 karakter civarı)" }
+      - { label: Tarih, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - label: Kategori
+        name: category
+        widget: select
+        options: ["İç Mekân Bitkileri", "Sukulent & Kaktüs", "Bakım Rehberi", "Bahçe", "Şifalı Bitkiler"]
+      - { label: Kapak görseli, name: image, widget: image, required: false }
+      - { label: Görsel açıklaması, name: imageAlt, widget: string, required: false }
+      - { label: Taslak (yayınlama), name: draft, widget: boolean, default: false }
+      - { label: İçerik, name: body, widget: markdown }

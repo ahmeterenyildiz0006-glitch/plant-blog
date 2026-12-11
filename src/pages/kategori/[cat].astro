@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { SITE, slugify } from '../../site';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => !p.data.draft);
+  const cats = new Set([...SITE.categories, ...posts.map((p) => p.data.category)]);
+  return [...cats].map((name) => ({
+    params: { cat: slugify(name) },
+    props: { name, posts: posts.filter((p) => p.data.category === name).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()) },
+  }));
+}
+const { name, posts } = Astro.props;
+---
+<Base title={name}>
+  <section class="hero"><h1>{name}</h1><p>{posts.length} yazı</p></section>
+  <section class="grid">
+    {posts.length === 0 && <p class="meta">Bu kategoride henüz yazı yok.</p>}
+    {posts.map((p) => (
+      <a class="card" href={`/blog/${p.id}`}>
+        {p.data.image ? <img src={p.data.image} alt={p.data.imageAlt ?? p.data.title} loading="lazy" /> : <div class="ph" />}
+        <div class="body"><span class="cat">{p.data.category}</span><h2>{p.data.title}</h2><p>{p.data.description}</p></div>
+      </a>
+    ))}
+  </section>
+</Base>
