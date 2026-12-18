@@ -9,10 +9,12 @@ const posts = (await getCollection('blog', (p) => !p.data.draft))
   <section class="hero">
     <h1>{SITE.title}</h1>
     <p>{SITE.description}</p>
+    <input id="search" class="search" type="search" placeholder="Search articles..." aria-label="Search articles" autocomplete="off" />
     <div class="chips">
       {SITE.categories.map((c) => <a class="chip" href={`/category/${slugify(c)}`}>{c}</a>)}
     </div>
   </section>
+  <p id="no-results" class="no-results" role="status" hidden>No articles found. Try another word.</p>
   <section class="grid">
     {posts.map((p) => (
       <a class="card" href={`/blog/${p.id}`}>
@@ -27,3 +29,30 @@ const posts = (await getCollection('blog', (p) => !p.data.draft))
     ))}
   </section>
 </Base>
+
+<style>
+  .search { display: block; width: 100%; max-width: 480px; margin-top: 20px; padding: 12px 18px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; }
+  .search::placeholder { color: var(--muted); opacity: 1; }
+  .search:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+  .card[hidden] { display: none; }
+  .no-results { color: var(--muted); }
+</style>
+
+<script>
+  const input = document.querySelector('#search');
+  const empty = document.querySelector('#no-results');
+  const cards = [...document.querySelectorAll('.card')];
+  const filter = () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let found = 0;
+    for (const card of cards) {
+      const text = card.textContent.toLowerCase();
+      const match = words.every((w) => text.includes(w));
+      card.hidden = !match;
+      if (match) found++;
+    }
+    empty.hidden = found > 0;
+  };
+  input.addEventListener('input', filter);
+  filter();
+</script>
