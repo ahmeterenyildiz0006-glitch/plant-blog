@@ -4,9 +4,18 @@ import Base from '../../layouts/Base.astro';
 import { slugify, formatDate } from '../../site';
 export async function getStaticPaths() {
   const posts = await getCollection('blog', (p) => !p.data.draft);
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  return posts.map((post) => {
+    // Same category first, then the newest posts
+    const related = posts
+      .filter((p) => p.id !== post.id)
+      .sort((a, b) =>
+        Number(b.data.category === post.data.category) - Number(a.data.category === post.data.category)
+        || b.data.date.valueOf() - a.data.date.valueOf())
+      .slice(0, 3);
+    return { params: { slug: post.id }, props: { post, related } };
+  });
 }
-const { post } = Astro.props;
+const { post, related } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
 ---
@@ -19,4 +28,41 @@ const d = post.data;
     <div class="content"><Content /></div>
     <p style="margin-top:48px"><a href="/">← All articles</a></p>
   </article>
+  {related.length > 0 && (
+    <section class="related">
+      <h2>You might also like</h2>
+      <div class="related-list">
+        {related.map((p) => (
+          <a class="related-card" href={`/blog/${p.id}`}>
+            {p.data.image ? <img src={p.data.image} alt="" loading="lazy" /> : <div class="blank" />}
+            <div class="text">
+              <span class="topic">{p.data.category}</span>
+              <h3>{p.data.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 </Base>
+
+<style>
+  .related { padding: 44px 0 32px; border-top: 1px solid var(--border); }
+  .related h2 { margin: 0 0 24px; font-size: 1.9rem; line-height: 1.2; }
+  .related-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .related-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; color: inherit; text-decoration: none; transition: transform .2s; }
+  .related-card:hover { transform: translateY(-3px); }
+  .related-card:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  .related-card img, .related-card .blank { width: 100%; aspect-ratio: 16/10; object-fit: cover; background: var(--green-light); }
+  .related-card .text { padding: 18px 20px 22px; }
+  .topic { font-size: .9rem; font-weight: 700; color: var(--green); }
+  .related h3 { margin: 6px 0 0; font-size: 1.25rem; line-height: 1.25; }
+  @media (max-width: 760px) {
+    .related-list { grid-template-columns: 1fr; gap: 14px; }
+    .related-card { display: grid; grid-template-columns: 120px 1fr; }
+    .related-card img, .related-card .blank { height: 100%; min-height: 110px; aspect-ratio: auto; }
+    .related-card .text { padding: 14px 16px; }
+    .related h3 { font-size: 1.08rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .related-card { transition: none; } }
+</style>
