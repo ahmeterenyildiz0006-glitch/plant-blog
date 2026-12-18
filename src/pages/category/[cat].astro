@@ -3,20 +3,61 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { SITE, slugify } from '../../site';
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', (p) => !p.data.draft);
-  const cats = new Set([...SITE.categories, ...posts.map((p) => p.data.category)]);
+  const all = (await getCollection('blog', (p) => !p.data.draft))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const cats = new Set([...SITE.categories, ...all.map((p) => p.data.category)]);
   return [...cats].map((name) => ({
     params: { cat: slugify(name) },
-    props: { name, posts: posts.filter((p) => p.data.category === name).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()) },
+    props: { name, posts: all.filter((p) => p.data.category === name), latest: all.slice(0, 3) },
   }));
 }
-const { name, posts } = Astro.props;
+const { name, posts, latest } = Astro.props;
+
+// Intro text and photo for each category
+const info: Record<string, { text: string; photo: string }> = {
+  'Houseplants': {
+    text: 'Care guides for popular indoor plants, with help on light, watering, soil and the problems you are most likely to meet.',
+    photo: '/images/uploads/pothos-trailing-on-shelf.jpg',
+  },
+  'Succulents & Cacti': {
+    text: 'These plants store their own water, so they need less from you than you might think. Learn when to water and when to wait.',
+    photo: '/images/uploads/succulents-and-cacti-in-pots.jpg',
+  },
+  'Plant Care': {
+    text: 'The basics that help almost any plant: watering, light, potting, pruning and spotting trouble early.',
+    photo: '/images/uploads/watering-pothos-plant.jpg',
+  },
+  'Gardening': {
+    text: 'Layouts, plant picks and ideas for small backyards, patios and porches.',
+    photo: '/images/uploads/built-in-bench-planters-small-backyard.jpg',
+  },
+  'Herbs': {
+    text: 'Grow fresh flavor at home, on a sunny windowsill, a patio or in a garden bed.',
+    photo: '/images/uploads/kitchen-herbs-on-windowsill.jpg',
+  },
+};
+const intro = info[name];
+const shown = posts.length > 0 ? posts : latest;
 ---
-<Base title={name}>
-  <section class="hero"><h1>{name}</h1><p>{posts.length} {posts.length === 1 ? "article" : "articles"}</p></section>
+<Base title={name} description={intro?.text} image={intro?.photo}>
+  <div class="head" slot="hero">
+    <div class:list={['wrap', 'inner', { plain: !intro }]}>
+      <div class="words">
+        <h1>{name}</h1>
+        {intro && <p>{intro.text}</p>}
+        {posts.length > 0 && <span class="count">{posts.length} {posts.length === 1 ? 'article' : 'articles'}</span>}
+      </div>
+      {intro && <img src={intro.photo} alt="" fetchpriority="high" />}
+    </div>
+  </div>
+  {posts.length === 0 && (
+    <div class="soon">
+      <h2>New guides are on the way</h2>
+      <p>Until then, here are our latest articles.</p>
+    </div>
+  )}
   <section class="grid">
-    {posts.length === 0 && <p class="meta">No articles in this category yet.</p>}
-    {posts.map((p) => (
+    {shown.map((p) => (
       <a class="card" href={`/blog/${p.id}`}>
         {p.data.image ? <img src={p.data.image} alt={p.data.imageAlt ?? p.data.title} loading="lazy" /> : <div class="ph" />}
         <div class="body"><span class="cat">{p.data.category}</span><h2>{p.data.title}</h2><p>{p.data.description}</p></div>
@@ -24,3 +65,20 @@ const { name, posts } = Astro.props;
     ))}
   </section>
 </Base>
+
+<style>
+  .head { margin-bottom: 20px; background: #1d3a28; color: #f7f5ef; }
+  .inner { display: grid; grid-template-columns: 1fr 400px; align-items: center; gap: 48px; padding-top: 36px; padding-bottom: 36px; }
+  .inner.plain { grid-template-columns: 1fr; }
+  .head h1 { margin: 0; font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.12; }
+  .head p { margin: 14px 0 0; max-width: 46ch; font-size: 1.15rem; line-height: 1.55; color: #d5e0d3; }
+  .count { display: inline-block; margin-top: 20px; font-weight: 700; color: #8fcf8a; }
+  .head img { width: 100%; height: 300px; object-fit: cover; border-radius: var(--radius); }
+  .soon { padding-top: 20px; }
+  .soon h2 { margin: 0; font-size: 1.6rem; line-height: 1.2; }
+  .soon p { margin: 8px 0 0; color: var(--muted); }
+  @media (max-width: 760px) {
+    .inner { grid-template-columns: 1fr; gap: 22px; padding-top: 16px; padding-bottom: 30px; }
+    .head img { order: -1; height: 210px; }
+  }
+</style>
