@@ -1,13 +1,49 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { SITE } from '../site';
+import { SITE, slugify } from '../site';
+const posts = (await getCollection('blog', (p) => !p.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+// Only topics that already have articles
+const topics = SITE.categories.filter((c) => posts.some((p) => p.data.category === c));
 ---
-<Base title="About">
-  <article class="post">
-    <h1>About</h1>
+<Base title="About" description={`${SITE.title} is a plant blog for beginners, with simple guides to houseplants, succulents and small gardens.`} image="/images/uploads/small-backyard-garden-layout.jpg">
+  <article class="post about">
+    <h1>Plant care that's easy to follow</h1>
+    <p class="lead">{SITE.title} is a blog for people who want more green in their lives, whether that means one pothos on a shelf or a whole backyard to plan.</p>
+    <img class="cover" src="/images/uploads/small-backyard-garden-layout.jpg" alt="Small backyard garden with a stone patio, raised vegetable beds and a stepping-stone path" />
+
     <div class="content">
-      <p>{SITE.title} is a blog for everyone who loves plants. Here I share practical, tested advice on houseplant care, succulents, gardening and herbs.</p>
-      <p>Edit this page in <code>src/pages/about.astro</code>.</p>
+      <h2>Why {SITE.title}?</h2>
+      <p>The name joins two simple ideas: the yard, and the whim that makes you bring home a plant you hadn't planned on. Growing things should feel like that. You don't need a big garden, special tools or years of practice to start.</p>
+
+      <h2>What you'll find here</h2>
+      <ul>
+        <li><strong>Step-by-step care guides</strong> that cover light, water, soil and common problems.</li>
+        <li><strong>Ideas for small spaces</strong>, from windowsills and patios to compact backyards.</li>
+        <li><strong>Quick answers</strong> in tables and short lists, for when your plant needs help today.</li>
+      </ul>
+      <p>The guides are written for readers in the United States, so you'll see inches, degrees Fahrenheit and USDA hardiness zones.</p>
+
+      <h2>Good to know</h2>
+      <p>Every home is different. Light, humidity and season all change what a plant needs, so treat the schedules here as a starting point and check your plant and its soil first.</p>
+      <p>Some common plants are toxic to pets and people. Look up any new plant before you bring it home. If you think a pet or a person has eaten one, contact a vet, a doctor or poison control right away.</p>
+
+      <h2>Start reading</h2>
+      <ul class="start">
+        {posts.slice(0, 3).map((p) => <li><a href={`/blog/${p.id}`}>{p.data.title}</a></li>)}
+      </ul>
+      <p>Or browse by topic:</p>
+      <div class="chips">
+        {topics.map((c) => <a class="chip" href={`/category/${slugify(c)}`}>{c}</a>)}
+      </div>
     </div>
   </article>
 </Base>
+
+<style>
+  .lead { margin: 16px 0 0; font-size: 1.25rem; line-height: 1.55; color: var(--muted); }
+  .about .cover { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+  .about li { margin-bottom: 8px; }
+  .start a { font-weight: 600; }
+</style>
