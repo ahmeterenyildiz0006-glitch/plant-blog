@@ -9,12 +9,16 @@ const posts = (await getCollection('blog', (p) => !p.data.draft))
   <section class="hero">
     <h1>{SITE.title}</h1>
     <p>{SITE.description}</p>
-    <input id="search" class="search" type="search" placeholder="Search articles..." aria-label="Search articles" autocomplete="off" />
+    <form id="search-form" class="search" role="search">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.8-3.8" /></svg>
+      <input id="search" type="search" placeholder="Search plants, care tips, ideas..." aria-label="Search articles" autocomplete="off" />
+      <button type="submit">Search</button>
+    </form>
+    <p id="search-status" class="search-status" role="status"></p>
     <div class="chips">
       {SITE.categories.map((c) => <a class="chip" href={`/category/${slugify(c)}`}>{c}</a>)}
     </div>
   </section>
-  <p id="no-results" class="no-results" role="status" hidden>No articles found. Try another word.</p>
   <section class="grid">
     {posts.map((p) => (
       <a class="card" href={`/blog/${p.id}`}>
@@ -31,16 +35,29 @@ const posts = (await getCollection('blog', (p) => !p.data.draft))
 </Base>
 
 <style>
-  .search { display: block; width: 100%; max-width: 480px; margin-top: 20px; padding: 12px 18px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; }
-  .search::placeholder { color: var(--muted); opacity: 1; }
-  .search:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+  .search { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 720px; margin-top: 28px; padding: 8px 8px 8px 22px; background: var(--surface); border: 2px solid var(--green); border-radius: 999px; box-shadow: 0 8px 28px rgb(0 0 0 / .14); transition: box-shadow .15s; }
+  .search:focus-within { box-shadow: 0 0 0 5px var(--green-light), 0 8px 28px rgb(0 0 0 / .14); }
+  .search svg { flex: none; color: var(--green); }
+  .search input { flex: 1; min-width: 0; padding: 12px 0; font: inherit; font-size: 1.15rem; color: var(--text); background: none; border: 0; outline: 0; appearance: none; }
+  .search input::placeholder { color: var(--muted); opacity: 1; }
+  .search button { flex: none; padding: 13px 30px; font: inherit; font-size: 1.05rem; font-weight: 700; color: var(--bg); background: var(--green); border: 0; border-radius: 999px; cursor: pointer; }
+  .search button:hover { filter: brightness(1.1); }
+  .search button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .search-status { margin: 12px 0 0 24px; font-size: 1rem; }
+  .search-status:empty { display: none; }
   .card[hidden] { display: none; }
-  .no-results { color: var(--muted); }
+  .grid { scroll-margin-top: 16px; }
+  @media (max-width: 600px) {
+    .search { gap: 8px; padding: 6px 6px 6px 16px; }
+    .search input { font-size: 1rem; }
+    .search button { padding: 11px 18px; font-size: 1rem; }
+  }
 </style>
 
 <script>
+  const form = document.querySelector('#search-form');
   const input = document.querySelector('#search');
-  const empty = document.querySelector('#no-results');
+  const status = document.querySelector('#search-status');
   const cards = [...document.querySelectorAll('.card')];
   const filter = () => {
     const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -51,8 +68,16 @@ const posts = (await getCollection('blog', (p) => !p.data.draft))
       card.hidden = !match;
       if (match) found++;
     }
-    empty.hidden = found > 0;
+    status.textContent = !words.length ? ''
+      : found ? `${found} ${found === 1 ? 'article' : 'articles'} found`
+      : 'No articles found. Try another word.';
   };
   input.addEventListener('input', filter);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    filter();
+    input.blur();
+    if (input.value.trim()) document.querySelector('.card:not([hidden])')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
   filter();
 </script>
