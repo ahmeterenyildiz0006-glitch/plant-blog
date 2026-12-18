@@ -5,6 +5,11 @@ interface Props { title?: string; description?: string; image?: string }
 const { title, description = SITE.description, image } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
+const menu = [
+  ...SITE.categories.map((c) => ({ label: c, href: `/category/${slugify(c)}` })),
+  { label: 'About', href: '/about' },
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -26,9 +31,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <header class="site">
     <div class="wrap">
       <a class="logo" href="/">🌿 {SITE.title}</a>
-      <nav>
-        <a href="/">Articles</a>
-        <a href="/about">About</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        Menu
+      </button>
+      <nav id="menu" class="menu" aria-label="Main">
+        {menu.map((m) => <a href={m.href} aria-current={path === m.href ? 'page' : undefined}>{m.label}</a>)}
       </nav>
     </div>
   </header>
@@ -67,6 +75,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 </style>
 
 <style>
+  .menu { display: flex; gap: 6px; }
+  .menu a { margin: 0; padding: 8px 12px; border-radius: 999px; font-weight: 600; }
+  .menu a:hover { background: var(--green-light); color: var(--green); }
+  .menu a[aria-current] { background: var(--green-light); color: var(--green); }
+  .menu a:focus-visible, .menu-button:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .menu-button { display: none; align-items: center; gap: 8px; padding: 9px 16px; font: inherit; font-weight: 700; color: var(--green); background: var(--green-light); border: 0; border-radius: 999px; cursor: pointer; }
+  @media (max-width: 900px) {
+    .menu-button { display: inline-flex; }
+    .menu { display: none; flex-direction: column; gap: 2px; width: 100%; }
+    .menu.open { display: flex; }
+    .menu a { padding: 12px 14px; border-radius: 10px; font-size: 1.08rem; }
+  }
+
   .bottom { margin-top: 40px; padding: 52px 0 28px; background: #1d3a28; color: #d5e0d3; }
   .columns { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
   .bottom h2 { margin: 0 0 12px; font-size: 1.2rem; color: #f7f5ef; }
@@ -82,3 +103,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     .intro { grid-column: 1 / -1; }
   }
 </style>
+
+<script>
+  const button = document.querySelector('.menu-button');
+  const menu = document.querySelector('#menu');
+  const toggle = (open) => {
+    menu.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', String(open));
+  };
+  button.addEventListener('click', () => toggle(!menu.classList.contains('open')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { toggle(false); button.focus(); }
+  });
+</script>
