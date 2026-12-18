@@ -94,4 +94,4 @@ Either works. Vines trail nicely from a shelf or hanging basket, while a moss po
 
 ## Final thoughts
 
-Give your pothos indirect light, let the soil dry a little between waterings, and trim it when it gets leggy. Ready for your next plant? Read our [Monstera care guide](/blog/monstera-care-guide).
+Give your pothos indirect light, let the soil dry a little between waterings, and trim it when it gets leggy.
