@@ -1,5 +1,5 @@
 export const SITE = {
-  title: 'Green Corner',
+  title: 'Yardwhim',
   description: 'Houseplant care, succulents, gardening tips and plant guides for every home.',
   categories: ['Houseplants', 'Succulents & Cacti', 'Plant Care', 'Gardening', 'Herbs'],
 };
