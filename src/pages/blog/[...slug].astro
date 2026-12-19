@@ -105,6 +105,8 @@ const d = post.data;
 <style is:global>
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   .post .content :is(h2, h3) { scroll-margin-top: 20px; }
+  /* Tall photos: add #narrow to the image address in the article */
+  .post .content img[src$="#narrow"] { width: 440px; margin-inline: auto; }
   .table-wrap { margin: 24px 0; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
   .table-wrap:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
   .post .content table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
