@@ -34,7 +34,7 @@ Variegated types, such as 'Marble Queen', need more light to keep their white or
 
 ![Watering a golden pothos with a cream watering can](/images/uploads/watering-pothos-plant.jpg)
 
-Push a finger into the soil. If the top 1–2 inches are dry, water until it runs out of the drainage holes, then empty the saucer. That often means every 1–2 weeks, and less often in winter.
+Push a finger into the soil. If the top 1–2 inches are dry, water until it runs out of the drainage holes, then empty the saucer. That often means every 1–2 weeks, and less often in winter. For an estimate that fits your home, try our [watering calculator](/tools/watering-calculator).
 
 > Tip: Not sure? Wait a day or two. A slightly droopy, thirsty pothos usually perks up after a drink, but rotted roots are much harder to fix.
 
