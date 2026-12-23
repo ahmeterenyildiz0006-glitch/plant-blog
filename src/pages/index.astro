@@ -124,7 +124,7 @@ const spots = [
       <img class="face" src="/images/uploads/yardwhim-profile.webp" alt="Smiling woman with long brown hair and a black blazer" width="360" height="360" loading="lazy" />
       <div class="say">
         <h2>Welcome to Yardwhim</h2>
-        <p class="who">Simple, practical guides to houseplants, herbs and small gardens, made for beginners.</p>
+        <p class="who">Simple, practical guides to houseplants, herbs and small gardens, made for beginners. Our care guides cover light, water, soil and common problems, step by step. You'll also find ideas for windowsills, balconies and small backyards. Not sure where to start? Try this one:</p>
         <div class="picks" aria-live="polite">
           {posts.map((p, i) => (
             <p class:list={['pick', { on: i === 0 }]}><a href={`/blog/${p.id}`}>{p.data.title}</a></p>
