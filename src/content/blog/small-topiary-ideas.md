@@ -1,8 +1,8 @@
 ---
-title: "15 Small Topiary Ideas for Tiny Gardens, Patios & Front Porches"
+title: "Small Topiary Ideas for Gardens, Patios & Porches"
 description: "Discover 15 small topiary ideas for patios, porches, and tiny gardens, plus the best plants for your USDA zone and easy care tips."
 date: 2026-12-17
-category: "Gardening"
+category: "Topiary"
 image: "/images/uploads/small-topiary-ideas-front-door.jpg"
 imageAlt: "Two boxwood ball topiaries in terracotta pots and an ivy heart topiary beside a wooden front door"
 draft: false
