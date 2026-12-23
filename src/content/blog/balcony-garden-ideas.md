@@ -1,8 +1,8 @@
 ---
-title: "8 Balcony Garden Ideas for Small Spaces"
+title: "Garden Designs for Small Balconies"
 description: "Eight balcony garden ideas for small spaces, from railing planters to tomatoes in pots, plus the best plants for sun and shade and simple care tips."
 date: 2026-12-19
-category: "Gardening"
+category: "Balcony Designs"
 image: "/images/uploads/balcony-garden-ideas.jpg"
 imageAlt: "Three balcony gardens: a corner sofa with a potted tree, wall shelves full of plants, and a seating area under string lights"
 draft: false
