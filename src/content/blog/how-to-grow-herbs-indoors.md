@@ -5,7 +5,7 @@ date: 2026-12-23
 category: "Herbs"
 image: "/images/uploads/indoor-herbs-on-windowsill.jpg"
 imageAlt: "Basil, rosemary and thyme in labeled pots on a sunny wooden windowsill"
-draft: true
+draft: false
 ---
 
 You don't need a garden to grow fresh herbs. A bright windowsill, a few small pots and a pair of scissors will do. The one thing you can't skip is light, so choose the spot first and the herbs second.

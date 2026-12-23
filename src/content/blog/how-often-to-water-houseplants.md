@@ -5,7 +5,7 @@ date: 2026-12-23
 category: "Plant Care"
 image: "/images/uploads/watering-peace-lily-houseplant.jpg"
 imageAlt: "Watering a peace lily in a white pot with a green watering can"
-draft: true
+draft: false
 ---
 
 Most common houseplants need water about every one to two weeks in spring and fall, and less often in winter. That's only a starting point, though. The soil gives you a better answer than the calendar, and checking it takes about five seconds.
