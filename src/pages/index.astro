@@ -13,6 +13,15 @@ const photos: Record<string, string> = {
   'Plant Care': '/images/uploads/watering-pothos-plant.jpg',
   'Gardening': '/images/uploads/built-in-bench-planters-small-backyard.jpg',
 };
+// Dots on the windowsill photo. x and y are the position on the photo, in percent.
+const herbGuide = '/blog/how-to-grow-herbs-indoors';
+const spots = [
+  { name: 'Basil', x: 25, y: 37, text: 'The one to start with. It droops when it is thirsty and perks up soon after a drink.', facts: [['Light', 'Direct sun'], ['Water', 'Never let it dry out fully'], ['Pets', 'Non-toxic to cats and dogs']], link: 'Grow basil indoors', href: herbGuide },
+  { name: 'Rosemary', x: 54, y: 31, text: 'Woody, fragrant and a little fussier indoors. Give it the brightest spot you have.', facts: [['Light', 'As much sun as you can'], ['Water', 'Let it dry out a little'], ['Pets', 'Non-toxic to cats and dogs']], link: 'Read the herb guide', href: herbGuide },
+  { name: 'Thyme', x: 80, y: 45, text: 'Stays small, so it suits a narrow sill. Snip little and often to keep it full.', facts: [['Light', 'Direct sun'], ['Water', 'Let it dry out slightly'], ['Pets', 'Non-toxic to cats and dogs']], link: 'Read the herb guide', href: herbGuide },
+  { name: 'The pots', x: 28, y: 76, text: 'Terracotta is a good match for herbs because it lets the soil dry faster.', facts: [['Size', '4–6 inches wide'], ['Needs', 'Drainage holes'], ['Plant', 'One herb per pot']], link: 'Choose pots and soil', href: herbGuide },
+  { name: 'Watering', x: 91, y: 65, text: 'Push a finger into the soil first. For most herbs, a dry top inch means it is time.', facts: [['Check', 'Every couple of days'], ['Pour', 'Until it drains'], ['Then', 'Empty the saucer']], link: 'Try the watering calculator', href: '/tools/watering-calculator' },
+];
 ---
 <Base>
   <div class="top" slot="hero">
@@ -58,33 +67,28 @@ const photos: Record<string, string> = {
     </div>
   </section>
 
-  <section class="block" id="finder" aria-labelledby="finder-title">
-    <div class="finder">
-      <h2 id="finder-title">Which plant suits your spot?</h2>
-      <p class="finder-intro">Tell us about the light and your routine, and we'll suggest plants that fit.</p>
-      <form id="finder-form" class="asks">
-        <fieldset>
-          <legend>Light</legend>
-          <label><input type="radio" name="light" value="low" /><span>Far from a window</span></label>
-          <label><input type="radio" name="light" value="medium" checked /><span>A few feet away</span></label>
-          <label><input type="radio" name="light" value="bright" /><span>Sunny window</span></label>
-        </fieldset>
-        <fieldset>
-          <legend>Watering</legend>
-          <label><input type="radio" name="water" value="rare" checked /><span>I often forget</span></label>
-          <label><input type="radio" name="water" value="regular" /><span>I check weekly</span></label>
-        </fieldset>
-        <fieldset>
-          <legend>Pets</legend>
-          <label><input type="checkbox" name="pets" /><span>I have a cat or dog</span></label>
-        </fieldset>
-      </form>
-      <ul class="tags" id="finder-results" aria-live="polite">
-        <li class="tag"><h3>Snake plant</h3><p>Handles low light and long gaps between waterings.</p><small>Toxic to cats and dogs</small><a href="/blog/pothos-care-guide" hidden>Read the guide</a></li>
-        <li class="tag"><h3>Haworthia</h3><p>A small striped succulent that fits a narrow sill.</p><small>Non-toxic to cats and dogs</small><a href="/blog/pothos-care-guide" hidden>Read the guide</a></li>
-        <li class="tag"><h3>Pothos</h3><p>Fast, trailing and very forgiving for beginners.</p><small>Toxic to cats and dogs</small><a href="/blog/pothos-care-guide">Read the guide</a></li>
-      </ul>
-      <p class="finder-note">Pet information is based on the ASPCA plant list. Any plant can upset a pet's stomach if it's eaten.</p>
+  <section class="block" id="look">
+    <h2 class="title">Take a closer look at this windowsill</h2>
+    <p class="look-intro">Tap a dot to see what it takes to grow your own.</p>
+    <div class="look">
+      <div class="photo">
+        <div class="scene">
+          <img src="/images/uploads/indoor-herbs-on-windowsill.jpg" alt="Basil, rosemary and thyme in pots on a sunny wooden windowsill" loading="lazy" />
+          {spots.map((s, i) => (
+            <button type="button" class="dot" style={`left: ${s.x}%; top: ${s.y}%`} aria-label={s.name} aria-pressed={i === 0 ? 'true' : 'false'}></button>
+          ))}
+        </div>
+      </div>
+      <div class="cards" aria-live="polite">
+        {spots.map((s, i) => (
+          <div class:list={['about', { on: i === 0 }]}>
+            <h3>{s.name}</h3>
+            <p>{s.text}</p>
+            <dl>{s.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+            <a href={s.href}>{s.link}</a>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -174,29 +178,39 @@ const photos: Record<string, string> = {
   .pic svg { width: 58%; }
   .cats a:focus-visible, .item:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 
-  .finder { padding: 48px; background: #1d3a28; color: #f7f5ef; border-radius: var(--radius); }
-  .finder h2 { margin: 0 0 8px; font-size: 2.1rem; line-height: 1.2; }
-  .finder-intro { margin: 0; color: #d5e0d3; font-size: 1.1rem; }
-  .asks { display: flex; flex-wrap: wrap; gap: 24px 28px; margin: 28px 0 32px; }
-  .asks fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
-  .asks legend { margin-bottom: 8px; padding: 0; font-weight: 700; }
-  .asks label { position: relative; cursor: pointer; }
-  .asks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .asks span { display: block; padding: 9px 14px; border: 1px solid #7f9d86; border-radius: 999px; font-weight: 600; }
-  .asks input:hover + span { background: #2a4d37; }
-  .asks input:checked + span { background: #f7f5ef; border-color: #f7f5ef; color: #1d3a28; }
-  .asks input:focus-visible + span { outline: 3px solid #8fcf8a; outline-offset: 2px; }
-
-  /* Results look like the labels you push into a plant pot */
-  .tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
-  .tag { display: flex; flex-direction: column; min-height: 220px; padding: 24px 24px 60px; color: #1f2a1f; background: #f7f5ef; border-radius: 14px 14px 0 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 50% 100%, 0 calc(100% - 40px)); }
-  .tag h3 { margin: 0 0 6px; font-size: 1.5rem; line-height: 1.2; }
-  .tag p { margin: 0 0 12px; line-height: 1.5; }
-  .tag small { font-size: .92rem; color: #4d5b4d; }
-  .tag a { align-self: start; margin-top: 10px; font-weight: 700; color: #2f6b3a; }
-  .tag a:focus-visible { outline: 3px solid #2f6b3a; outline-offset: 3px; }
-  .tag[hidden], .tag a[hidden] { display: none; }
-  .finder-note { margin: 24px 0 0; font-size: .92rem; color: #b9cbb9; }
+  #look .title { margin-bottom: 6px; }
+  .look-intro { margin: 0 0 24px; font-size: 1.08rem; color: var(--muted); }
+  .look { display: grid; grid-template-columns: 1.8fr 1fr; overflow: hidden; background: #1d3a28; color: #f7f5ef; border-radius: var(--radius); }
+  .photo { position: relative; overflow: hidden; aspect-ratio: 4/3; }
+  /* The photo is slightly zoomed in and drifts toward the chosen dot */
+  .scene { position: absolute; inset: 0; transform: scale(1.06); transform-origin: 25% 37%; transition: transform-origin .9s cubic-bezier(.3, .7, .2, 1); }
+  .scene img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .dot { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; background: none; border: 0; cursor: pointer; }
+  .dot::before { content: ''; position: absolute; inset: 11px; border-radius: 50%; background: #2f6b3a; border: 6px solid #fff; box-shadow: 0 2px 10px rgb(0 0 0 / .4); transition: inset .25s, border-width .25s; }
+  .dot::after { content: ''; position: absolute; inset: 11px; border-radius: 50%; border: 2px solid #fff; animation: ring 2.6s ease-out infinite; }
+  .dot:hover::before { inset: 8px; }
+  .dot[aria-pressed="true"]::before { inset: 6px; border-width: 4px; }
+  .dot[aria-pressed="true"]::after { display: none; }
+  .dot:focus-visible { outline: 3px solid #1d3a28; outline-offset: -2px; border-radius: 50%; box-shadow: 0 0 0 4px #fff; }
+  @keyframes ring { from { transform: scale(1); opacity: .9; } 70%, to { transform: scale(2); opacity: 0; } }
+  /* All cards share one grid cell, so the height stays the same when they change */
+  .cards { display: grid; }
+  .about { grid-area: 1 / 1; visibility: hidden; display: flex; flex-direction: column; justify-content: center; padding: 32px 34px; }
+  .about.on { visibility: visible; }
+  .swap .on > * { animation: rise .45s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .swap .on > :nth-child(2) { animation-delay: .05s; }
+  .swap .on > :nth-child(3) { animation-delay: .1s; }
+  .swap .on > :nth-child(4) { animation-delay: .15s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  .about h3 { margin: 0 0 8px; font-size: 2.3rem; line-height: 1.1; }
+  .about p { margin: 0 0 20px; line-height: 1.55; color: #d5e0d3; }
+  .about dl { margin: 0 0 24px; }
+  .about dl div { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid #3a5a45; }
+  .about dt { color: #a9c3ac; }
+  .about dd { margin: 0; font-weight: 600; }
+  .about a { align-self: start; padding: 11px 22px; font-weight: 700; color: #1d3a28; background: #f7f5ef; border-radius: 999px; text-decoration: none; }
+  .about a:hover { background: #cfe6cb; }
+  .about a:focus-visible { outline: 3px solid #8fcf8a; outline-offset: 3px; }
 
   .item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; color: inherit; text-decoration: none; }
   .item p { margin: 0; color: var(--muted); }
@@ -230,8 +244,8 @@ const photos: Record<string, string> = {
     .arches { max-width: 560px; padding-top: 24px; gap: 12px; }
     .arch { height: 230px; }
     .arch.tall { height: 280px; }
-    .tags { grid-template-columns: 1fr; gap: 14px; }
-    .tag { min-height: 0; padding: 20px 20px 22px; border-radius: 14px; clip-path: none; }
+    .look { grid-template-columns: 1fr; }
+    .about { justify-content: flex-start; padding: 26px 22px 28px; }
   }
   @media (max-width: 760px) {
     .search { gap: 8px; margin-top: 24px; padding-left: 16px; }
@@ -241,8 +255,6 @@ const photos: Record<string, string> = {
     .block { padding-top: 48px; }
     .cats { grid-template-columns: repeat(3, 1fr); gap: 18px 14px; }
     .cats a { font-size: .95rem; line-height: 1.3; }
-    .finder { padding: 32px 20px; }
-    .finder h2 { font-size: 1.7rem; }
     .tool { grid-template-columns: 1fr; }
     .tool img { height: 170px; }
     .tool .text { padding: 22px 20px; }
@@ -251,7 +263,7 @@ const photos: Record<string, string> = {
     .featured .text { padding: 24px 20px; }
     .featured h3 { font-size: 1.6rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .pic, .arch img, .post-card { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .pic, .arch img, .post-card, .scene { transition: none; } .dot::after, .swap .on > * { animation: none; } }
 </style>
 
 <script>
@@ -268,7 +280,7 @@ const photos: Record<string, string> = {
     }
     const searching = words.length > 0;
     $('#topics').hidden = searching;
-    $('#finder').hidden = searching;
+    $('#look').hidden = searching;
     $('#tool').hidden = searching;
     for (const id of ['#latest', '#others']) {
       const section = $(id);
@@ -289,48 +301,14 @@ const photos: Record<string, string> = {
   });
   filter();
 
-  // Plant finder. Pet safety follows the ASPCA lists for cats and dogs.
-  const plants = [
-    { name: 'Snake plant', light: 'low medium', water: 'rare', safe: false, why: 'Handles low light and long gaps between waterings.' },
-    { name: 'Haworthia', light: 'medium bright', water: 'rare', safe: true, why: 'A small striped succulent that fits a narrow sill.' },
-    { name: 'Echeveria', light: 'bright', water: 'rare', safe: true, why: 'A sun-loving rosette that needs very little water.' },
-    { name: 'Aloe vera', light: 'bright', water: 'rare', safe: false, why: 'Thick leaves store plenty of water between drinks.' },
-    { name: 'Ponytail palm', light: 'bright', water: 'rare', safe: true, why: 'Stores water in its swollen base, so it forgives you.' },
-    { name: 'Basil', light: 'bright', water: 'regular', safe: true, why: 'Loves direct sun, and you can cook with it.', guide: '/blog/how-to-grow-herbs-indoors' },
-    { name: 'Rosemary', light: 'bright', water: 'regular', safe: true, why: 'Fragrant and evergreen if it gets plenty of sun.', guide: '/blog/how-to-grow-herbs-indoors' },
-    { name: 'Parlor palm', light: 'low medium', water: 'regular', safe: true, why: 'A soft, leafy palm that copes with lower light.' },
-    { name: 'Peace lily', light: 'low medium', water: 'regular', safe: false, why: 'Droops when it is thirsty, so it tells you when to water.' },
-    { name: 'Monstera', light: 'medium', water: 'regular', safe: false, why: 'Big, split leaves that fill an empty corner.' },
-    { name: 'Christmas cactus', light: 'medium', water: 'regular', safe: true, why: 'Lives for years and flowers in winter.', guide: '/blog/christmas-cactus-care' },
-    { name: 'Moth orchid', light: 'medium', water: 'regular', safe: true, why: 'Elegant flowers that can last for weeks.' },
-    { name: 'Pothos', light: 'low medium', water: 'rare regular', safe: false, why: 'Fast, trailing and very forgiving for beginners.', guide: '/blog/pothos-care-guide' },
-    { name: 'Spider plant', light: 'medium', water: 'rare regular', safe: true, why: 'Easy to grow, and it makes baby plants you can share.' },
-    { name: 'Hoya', light: 'medium bright', water: 'rare regular', safe: true, why: 'Waxy leaves on long vines, with clusters of starry flowers.' },
-    { name: 'Cast iron plant', light: 'low medium', water: 'rare regular', safe: true, why: 'Slow and tough, even in a dim corner.' },
-  ];
-  const finder = $('#finder-form');
-  const tags = [...document.querySelectorAll('#finder-results .tag')];
-  const suggest = () => {
-    const pick = new FormData(finder);
-    const fits = plants
-      .filter((p) => p.light.includes(pick.get('light')) && p.water.includes(pick.get('water')) && (p.safe || !pick.has('pets')))
-      // Plants made for this routine come before the ones that take any routine
-      .sort((a, b) => a.water.length - b.water.length || plants.indexOf(a) - plants.indexOf(b));
-    const exact = fits.filter((p) => p.water === pick.get('water'));
-    const list = [...exact, ...fits.filter((p) => !exact.includes(p))].slice(0, tags.length);
-    tags.forEach((tag, i) => {
-      const p = list[i];
-      tag.hidden = !p;
-      if (!p) return;
-      tag.querySelector('h3').textContent = p.name;
-      tag.querySelector('p').textContent = p.why;
-      tag.querySelector('small').textContent = p.safe ? 'Non-toxic to cats and dogs' : 'Toxic to cats and dogs';
-      const link = tag.querySelector('a');
-      link.hidden = !p.guide;
-      if (p.guide) link.href = p.guide;
-    });
-  };
-  finder.addEventListener('change', suggest);
-  finder.addEventListener('submit', (e) => e.preventDefault());
-  suggest();
+  // Windowsill photo: a dot shows its card
+  const scene = $('.scene');
+  const cards = $('.cards');
+  const dots = [...document.querySelectorAll('.dot')];
+  dots.forEach((dot, i) => dot.addEventListener('click', () => {
+    dots.forEach((d, k) => d.setAttribute('aria-pressed', String(k === i)));
+    [...cards.children].forEach((card, k) => card.classList.toggle('on', k === i));
+    cards.classList.add('swap');
+    scene.style.transformOrigin = `${dot.style.left} ${dot.style.top}`;
+  }));
 </script>
