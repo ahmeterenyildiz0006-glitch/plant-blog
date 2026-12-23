@@ -1,5 +1,5 @@
 ---
-title: "12 Special Tree Decorating Ideas for Christmas & New Year"
+title: "Special Tree Decorating Ideas for Christmas & New Year"
 description: "Decorate your Christmas tree naturally with 12 easy ideas, from dried oranges and pinecones to herbs and air plants, plus simple safety tips."
 date: 2026-12-20
 category: "Tree Decorating"
