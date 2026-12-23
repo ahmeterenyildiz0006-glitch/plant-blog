@@ -22,6 +22,17 @@ const spots = [
   { name: 'The pots', x: 28, y: 76, text: 'Terracotta is a good match for herbs because it lets the soil dry faster.', facts: [['Size', '4–6 inches wide'], ['Needs', 'Drainage holes'], ['Plant', 'One herb per pot']], link: 'Choose pots and soil', href: herbGuide },
   { name: 'Watering', x: 91, y: 65, text: 'Push a finger into the soil first. For most herbs, a dry top inch means it is time.', facts: [['Check', 'Every couple of days'], ['Pour', 'Until it drains'], ['Then', 'Empty the saucer']], link: 'Try the watering calculator', href: '/tools/watering-calculator' },
 ];
+// Mr. Clein, the site's made-up garden poet. The rhyme is his; the tip under it is the real advice.
+const verses = [
+  { lines: ['Do not water by the clock,', 'nor by the rooster’s cry.', 'Put a finger in the pot,', 'and pour when it is dry.'], tip: 'Most houseplants want water once the top inch of soil feels dry.', link: 'How often to water', href: '/blog/how-often-to-water-houseplants' },
+  { lines: ['Basil is a summer soul', 'who shivers at the glass.', 'Move him from the window’s chill', 'until the cold nights pass.'], tip: 'Basil does not survive below 50°F.', link: 'Grow herbs indoors', href: herbGuide },
+  { lines: ['My cactus keeps a secret hour:', 'she needs the dark to dream.', 'Give her long and quiet nights,', 'then watch the blossoms gleam.'], tip: 'For new buds, a Christmas cactus needs about 14 hours of darkness a night for six weeks or more.', link: 'Christmas cactus care', href: '/blog/christmas-cactus-care' },
+  { lines: ['A pot without a hole below', 'is but a tiny lake.', 'Roots were never meant to swim,', 'not even for my sake.'], tip: 'Choose pots with drainage holes, and empty the saucer after watering.', link: 'Pots and soil for herbs', href: herbGuide },
+  { lines: ['Snip the vine below a node', 'and stand it in a jar.', 'Wait until the white roots show,', 'then plant it where you are.'], tip: 'Pothos cuttings are ready for soil when the roots are 1–2 inches long.', link: 'Pothos care', href: '/blog/pothos-care-guide' },
+  { lines: ['If stems grow long and thin and pale,', 'they’re reaching for the light.', 'Turn the pot and draw it close', 'to where the day is bright.'], tip: 'Long stems with small, pale leaves usually mean too little light.', link: 'Light for indoor herbs', href: herbGuide },
+  { lines: ['A garden small as any room', 'can feel a whole mile wide.', 'Let the path bend out of sight,', 'and guests will step inside.'], tip: 'A winding path that disappears makes a small yard feel bigger.', link: 'Small backyard layouts', href: '/blog/small-backyard-garden-layout' },
+  { lines: ['In winter let the garden sleep,', 'and let your can sleep too.', 'The roots are only dozing now;', 'a smaller sip will do.'], tip: 'Most houseplants grow slowly in winter and need less water.', link: 'Try the watering calculator', href: '/tools/watering-calculator' },
+];
 ---
 <Base>
   <div class="top" slot="hero">
@@ -119,6 +130,67 @@ const spots = [
     </section>
   )}
 
+  <section class="block" id="clein">
+    <div class="clein">
+      <div class="art">
+        <svg viewBox="0 0 420 470" role="img" aria-label="Mr. Clein, an old poet with a red beret, round glasses and a curly white moustache">
+          <path d="M20 470V220a190 190 0 0 1 380 0v250Z" fill="#cfe6cb" />
+          <path d="M210 30v400M20 240h380" stroke="#fff" stroke-width="10" /><path d="M20 470V220a190 190 0 0 1 380 0v250" fill="none" stroke="#fff" stroke-width="12" />
+          <g class="bust">
+        <!-- coat, shirt, scarf -->
+        <path d="M70 460c0-104 46-150 140-150s140 46 140 150Z" fill="#2c4a5e" />
+        <path d="M172 316 210 392 248 316Z" fill="#fbf4e6" />
+        <path d="M172 314 150 332 188 412 210 392ZM248 314 270 332 232 412 210 392Z" fill="#223a4b" />
+        <rect x="186" y="272" width="48" height="50" rx="18" fill="#e2ad83" />
+        <path d="M156 304c18 24 90 24 108 0l10 24c-24 32-104 32-128 0Z" fill="#cf5f3c" />
+        <path d="M240 334l32 82-36 6-18-80Z" fill="#b84f2f" /><path d="M236 362l22-6M243 388l24-6" stroke="#f3c65b" stroke-width="6" />
+        <!-- lapel leaf -->
+        <path d="M286 372c-2-20 12-32 32-34 0 20-12 34-32 34Z" fill="#6fb573" /><path d="M288 370l20-24" stroke="#2f6b3a" stroke-width="2.5" />
+        <!-- hair, ears, face -->
+        <path d="M150 262c-30-8-34-62-10-92l18 14ZM270 262c30-8 34-62 10-92l-18 14Z" fill="#e6e1d8" />
+        <circle cx="145" cy="226" r="14" fill="#e8b78e" /><circle cx="275" cy="226" r="14" fill="#e8b78e" />
+        <path d="M146 200c0-44 26-64 64-64s64 20 64 64v26c0 44-28 72-64 72s-64-28-64-72Z" fill="#f2c9a2" />
+        <circle cx="168" cy="248" r="13" fill="#ea9f83" opacity=".55" /><circle cx="252" cy="248" r="13" fill="#ea9f83" opacity=".55" />
+        <!-- beret with sprout -->
+        <g class="sprout"><path d="M222 98c-2-18 0-30 4-42" fill="none" stroke="#2f6b3a" stroke-width="5" stroke-linecap="round" /><path d="M226 60c-26 4-38-8-42-28 24-2 38 8 42 28Z" fill="#6fb573" /><path d="M226 58c4-22 20-32 42-30-2 22-18 32-42 30Z" fill="#4c9a56" /></g>
+        <path d="M136 176c-34-46 22-92 92-84 62 7 86 46 58 86-34-20-112-22-150-2Z" fill="#a83a3a" />
+        <path d="M160 128c18-18 42-24 66-22" fill="none" stroke="#c45a55" stroke-width="7" stroke-linecap="round" />
+        <path d="M138 180c42-24 104-24 146 0l-3 14c-42-20-98-20-140 0Z" fill="#7d2828" />
+        <!-- brows, eyes, glasses -->
+        <path d="M160 200c8-10 26-12 36-4M224 196c10-8 28-6 36 4" fill="none" stroke="#e6e1d8" stroke-width="8" stroke-linecap="round" />
+        <g fill="#fff" fill-opacity=".45" stroke="#33251a" stroke-width="4"><circle cx="181" cy="224" r="20" /><circle cx="239" cy="224" r="20" /></g>
+        <path d="M201 222c6-6 12-6 18 0M161 222l-14-4M259 222l14-4" fill="none" stroke="#33251a" stroke-width="4" stroke-linecap="round" />
+        <g class="blink" fill="#33251a"><ellipse cx="183" cy="225" rx="5.5" ry="7" /><ellipse cx="237" cy="225" rx="5.5" ry="7" /></g>
+        <!-- mouth, goatee, moustache, nose -->
+        <path d="M194 278c8 10 24 10 32 0Z" fill="#8a3b33" />
+        <path d="M194 288c4 34 28 34 32 0-10 7-22 7-32 0Z" fill="#e6e1d8" />
+        <path d="M210 262c-12-12-36-10-46 6-7 11-22 9-24-4-8 26 16 40 40 32 14-5 24-12 30-20 6 8 16 15 30 20 24 8 48-6 40-32-2 13-17 15-24 4-10-16-34-18-46-6Z" fill="#f4f0e8" />
+        <path d="M210 226c-4 10-14 18-12 27 2 8 22 8 24 0 2-9-8-17-12-27Z" fill="#e2a67c" />
+          </g>
+          <rect x="-1200" y="428" width="2800" height="44" fill="#a5703f" /><rect x="-1200" y="428" width="2800" height="7" fill="#c08a58" />
+          <g fill="#4c9a56"><path d="M66 372c-30-10-42-34-36-62 26 8 40 30 36 62Z" /><path d="M70 372c-10-34 0-62 24-78 14 28 4 58-24 78Z" fill="#2f6b3a" /><path d="M72 374c12-24 32-34 54-28-8 24-28 34-54 28Z" /></g>
+          <path d="M38 372h66l-8 52a5 5 0 0 1-5 4H51a5 5 0 0 1-5-4Z" fill="#b5653a" /><rect x="32" y="364" width="78" height="15" rx="4" fill="#cf7d4e" />
+          <path d="M346 398c8-62 34-104 66-126 2 54-18 96-60 128Z" fill="#fbf4e6" /><path d="M344 414c10-46 30-88 58-122" fill="none" stroke="#8a7a5c" stroke-width="3" />
+          <path d="M322 400h44l6 28h-56Z" fill="#22303a" /><rect x="328" y="390" width="32" height="12" rx="3" fill="#3a4c58" />
+          <path d="M148 418h126l22 24H126Z" fill="#fbf4e6" /><path d="M160 425h84M154 433h104" stroke="#8a998b" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="say">
+        <h2>A verse from Mr. Clein</h2>
+        <p class="who">Our imaginary garden poet. The rhymes are silly, the advice is real.</p>
+        <div class="verses" aria-live="polite">
+          {verses.map((v, i) => (
+            <div class:list={['verse', { on: i === 0 }]}>
+              <p class="poem">{v.lines.map((line) => <span>{line}</span>)}</p>
+              <p class="tip">{v.tip} <a href={v.href}>{v.link}</a></p>
+            </div>
+          ))}
+        </div>
+        <button type="button" class="more">Another verse, please</button>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="others">
     <h2 class="title">More articles</h2>
     <div class="list">
@@ -212,6 +284,35 @@ const spots = [
   .about a:hover { background: #cfe6cb; }
   .about a:focus-visible { outline: 3px solid #8fcf8a; outline-offset: 3px; }
 
+  .clein { display: grid; grid-template-columns: 400px 1fr; align-items: end; overflow: hidden; color: #1d3a28; background: #f6d77a; border-radius: var(--radius); }
+  .art { padding: 36px 0 0 36px; }
+  .art svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .blink { animation: blink 5s infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+  .sprout { animation: sway 5s ease-in-out infinite; transform-origin: 222px 96px; }
+  @keyframes sway { 50% { transform: rotate(5deg); } }
+  .nod { animation: nod .5s ease-in-out 3; transform-box: fill-box; transform-origin: 50% 90%; }
+  @keyframes nod { 50% { transform: rotate(-3deg); } }
+  .say { position: relative; align-self: center; padding: 40px 48px 76px 52px; }
+  .say h2 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
+  .who { margin: 4px 0 22px; color: #45532f; }
+  /* All verses share one grid cell, so the height stays the same when they change */
+  .verses { display: grid; margin-bottom: 24px; }
+  .verse { grid-area: 1 / 1; visibility: hidden; }
+  .verse.on { visibility: visible; }
+  .poem { margin: 0 0 20px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.35rem, 2.5vw, 1.8rem); font-style: italic; line-height: 1.4; }
+  .poem span { display: block; }
+  .recite .on span { animation: line .5s ease-out backwards; }
+  .recite .on span:nth-child(2) { animation-delay: .35s; }
+  .recite .on span:nth-child(3) { animation-delay: .7s; }
+  .recite .on span:nth-child(4) { animation-delay: 1.05s; }
+  @keyframes line { from { opacity: 0; transform: translateY(10px); } }
+  .tip { margin: 0; padding-top: 16px; border-top: 2px solid #1d3a28; line-height: 1.5; }
+  .tip a { font-weight: 700; color: #1d3a28; }
+  .more { padding: 12px 24px; font: inherit; font-weight: 700; color: #f7f5ef; background: #1d3a28; border: 0; border-radius: 999px; cursor: pointer; }
+  .more:hover { background: #2f6b3a; }
+  .more:focus-visible, .tip a:focus-visible { outline: 3px solid #1d3a28; outline-offset: 3px; }
+
   .item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; color: inherit; text-decoration: none; }
   .item p { margin: 0; color: var(--muted); }
   .blank { background: var(--green-light); }
@@ -244,6 +345,9 @@ const spots = [
     .arches { max-width: 560px; padding-top: 24px; gap: 12px; }
     .arch { height: 230px; }
     .arch.tall { height: 280px; }
+    .clein { grid-template-columns: 1fr; }
+    .art { order: 2; width: min(300px, 80%); margin: 0 auto; padding: 0; }
+    .say { padding: 30px 22px 26px; }
     .look { grid-template-columns: 1fr; }
     .about { justify-content: flex-start; padding: 26px 22px 28px; }
   }
@@ -255,6 +359,7 @@ const spots = [
     .block { padding-top: 48px; }
     .cats { grid-template-columns: repeat(3, 1fr); gap: 18px 14px; }
     .cats a { font-size: .95rem; line-height: 1.3; }
+    .poem { font-size: 1.05rem; }
     .tool { grid-template-columns: 1fr; }
     .tool img { height: 170px; }
     .tool .text { padding: 22px 20px; }
@@ -263,7 +368,7 @@ const spots = [
     .featured .text { padding: 24px 20px; }
     .featured h3 { font-size: 1.6rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .pic, .arch img, .post-card, .scene { transition: none; } .dot::after, .swap .on > * { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .pic, .arch img, .post-card, .scene { transition: none; } .dot::after, .swap .on > *, .blink, .sprout, .nod, .recite .on span { animation: none; } }
 </style>
 
 <script>
@@ -281,6 +386,7 @@ const spots = [
     const searching = words.length > 0;
     $('#topics').hidden = searching;
     $('#look').hidden = searching;
+    $('#clein').hidden = searching;
     $('#tool').hidden = searching;
     for (const id of ['#latest', '#others']) {
       const section = $(id);
@@ -311,4 +417,19 @@ const spots = [
     cards.classList.add('swap');
     scene.style.transformOrigin = `${dot.style.left} ${dot.style.top}`;
   }));
+
+  // Mr. Clein starts with a different verse every day; the button recites the next one
+  const poet = $('.verses');
+  const verses = [...poet.children];
+  let verse = 0;
+  const recite = (n) => { verse = n % verses.length; verses.forEach((v, k) => v.classList.toggle('on', k === verse)); };
+  recite(new Date().getDate());
+  $('.more').addEventListener('click', () => {
+    poet.classList.add('recite');
+    recite(verse + 1);
+    const bust = $('.bust');
+    bust.classList.remove('nod');
+    bust.getBoundingClientRect();
+    bust.classList.add('nod');
+  });
 </script>
