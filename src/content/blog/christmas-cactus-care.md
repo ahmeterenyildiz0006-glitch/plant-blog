@@ -3,6 +3,8 @@ title: "Christmas Cactus Care: Keep It Blooming Every Year"
 description: "Learn how to care for a Christmas cactus: light, watering, what to do after it blooms, easy propagation, and how to get flowers again next year."
 date: 2026-12-19
 category: "Succulents & Cacti"
+image: "/images/uploads/blooming-christmas-cactus.jpg"
+imageAlt: "Christmas cactus with bright pink flowers in a cream ceramic pot by a window"
 draft: false
 ---
 
