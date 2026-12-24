@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { SITE, slugify, formatDate } from '../site';
+import gallery from '../gallery.json';
 const posts = (await getCollection('blog', (p) => !p.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const [latest, ...others] = posts;
@@ -22,6 +23,14 @@ const spots = [
   { name: 'The pots', x: 28, y: 76, text: 'Terracotta is a good match for herbs because it lets the soil dry faster.', facts: [['Size', '4–6 inches wide'], ['Needs', 'Drainage holes'], ['Plant', 'One herb per pot']], link: 'Choose pots and soil', href: herbGuide },
   { name: 'Watering', x: 91, y: 65, text: 'Push a finger into the soil first. For most herbs, a dry top inch means it is time.', facts: [['Check', 'Every couple of days'], ['Pour', 'Until it drains'], ['Then', 'Empty the saucer']], link: 'Try the watering calculator', href: '/tools/watering-calculator' },
 ];
+// Gallery photos on the homepage. id is the section on the gallery page.
+const shots = [
+  { id: 'front-yards', name: 'Front Yards', photo: 'front-yard-picket-fence.jpg' },
+  { id: 'backyards', name: 'Backyards & Patios', photo: 'small-backyard-patio-garden-layout.jpg' },
+  { id: 'balconies', name: 'Balconies', photo: 'balcony-railing-planters-pink-flowers.jpg' },
+  { id: 'indoors', name: 'Indoor Plants', photo: 'windowsill-plants-peace-lily-pothos.jpg' },
+];
+const shotCount = gallery.reduce((sum, s) => sum + s.photos.length, 0);
 ---
 <Base>
   <div class="top" slot="hero">
@@ -89,6 +98,21 @@ const spots = [
           </div>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="block" id="gallery">
+    <div class="shots-head">
+      <h2 class="title">Garden ideas in pictures</h2>
+      <a href="/gallery">See all {shotCount} pictures</a>
+    </div>
+    <div class="shots">
+      {shots.map((s) => (
+        <a class={`shot ${s.id}`} href={`/gallery/#${s.id}`}>
+          <img src={`/images/uploads/${s.photo}`} alt="" loading="lazy" />
+          <span>{s.name}</span>
+        </a>
+      ))}
     </div>
   </section>
 
@@ -242,6 +266,17 @@ const spots = [
   .about a:hover { background: #cfe6cb; }
   .about a:focus-visible { outline: 3px solid #8fcf8a; outline-offset: 3px; }
 
+  .shots-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin-bottom: 24px; }
+  .shots-head .title { margin: 0; }
+  .shots-head a { font-weight: 700; }
+  .shots { display: grid; grid-template: repeat(2, 215px) / 1.7fr 1fr 1fr; gap: 14px; }
+  .shot { position: relative; overflow: hidden; color: #fff; background: #1d3a28; border-radius: var(--radius); }
+  .shot.backyards, .shot.balconies { grid-row: span 2; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .shot span { position: absolute; inset: auto 0 0; padding: 56px 18px 14px; font-size: 1.1rem; font-weight: 700; background: linear-gradient(transparent, rgb(13 30 19 / .85)); }
+  .shot:hover img { transform: scale(1.05); }
+  .shot:focus-visible, .shots-head a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
   .welcome { display: grid; grid-template-columns: 84px 1fr auto; gap: 20px; align-items: center; padding: 14px 24px; color: #1d3a28; background: #f6d77a; border-radius: var(--radius); }
   .face { display: block; width: 100%; height: auto; }
   .welcome h2 { margin: 0; font-size: 1.25rem; line-height: 1.2; }
@@ -305,6 +340,10 @@ const spots = [
     .welcome { grid-template-columns: 60px 1fr; gap: 10px 14px; align-items: start; padding: 16px; }
     .welcome h2 { font-size: 1.15rem; }
     .more { grid-column: 2; justify-self: start; }
+    .shots { grid-template: 165px 230px 165px / 1fr 1fr; gap: 10px; }
+    .shot.front-yards, .shot.indoors { grid-column: span 2; }
+    .shot.backyards, .shot.balconies { grid-row: auto; }
+    .shot span { padding: 48px 14px 12px; font-size: 1rem; }
     .tool { grid-template-columns: 1fr; }
     .tool img { height: 170px; }
     .tool .text { padding: 22px 20px; }
@@ -315,7 +354,7 @@ const spots = [
     .featured .text { padding: 24px 20px; }
     .featured h3 { font-size: 1.6rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .pic, .arch img, .post-card, .scene { transition: none; } .dot::after, .swap .on > * { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .pic, .arch img, .shot img, .post-card, .scene { transition: none; } .dot::after, .swap .on > * { animation: none; } }
 </style>
 
 <script>
@@ -334,6 +373,7 @@ const spots = [
     $('#topics').hidden = searching;
     $('#look').hidden = searching;
     $('#welcome').hidden = searching;
+    $('#gallery').hidden = searching;
     $('#tool').hidden = searching;
     $('#design').hidden = searching;
     for (const id of ['#latest', '#others']) {
