@@ -1,0 +1,79 @@
+[
+  {
+    "id": "front-yards",
+    "title": "Front Yards",
+    "text": "Paths, porches and flower beds that make a small front yard feel welcoming.",
+    "shape": "wide",
+    "cover": "front-yard-picket-fence.jpg",
+    "photos": [
+      { "src": "front-yard-garden-path.jpg", "w": 1008, "h": 514, "title": "A Path Lined With Flowers", "alt": "Flagstone path to a dark blue front door, lined with purple catmint and pink flowers", "post": "small-front-yard-garden-ideas", "at": "1-make-the-path-part-of-the-garden" },
+      { "src": "front-door-matching-evergreens.jpg", "w": 982, "h": 514, "title": "Matching Pots by the Door", "alt": "Black front door with two round clipped evergreens in large pots, one on each side", "post": "small-front-yard-garden-ideas", "at": "2-frame-the-front-door-with-a-matching-pair" },
+      { "src": "layered-foundation-planting.jpg", "w": 1004, "h": 514, "title": "Layers Along the House", "alt": "Foundation bed with tall evergreens at the back, white hydrangeas in the middle and low green plants in front", "post": "small-front-yard-garden-ideas", "at": "3-layer-plants-along-the-house" },
+      { "src": "front-yard-flower-garden.jpg", "w": 1010, "h": 456, "title": "Flowers Instead of Lawn", "alt": "Pink coneflowers, white daisies and purple flowers in a front garden with an orange butterfly", "post": "small-front-yard-garden-ideas", "at": "4-trade-some-lawn-for-flowers" },
+      { "src": "front-yard-picket-fence.jpg", "w": 982, "h": 456, "title": "A Low Picket Fence", "alt": "White picket fence with purple lavender growing along the outside, in front of a house with a porch", "post": "small-front-yard-garden-ideas", "at": "5-add-a-low-picket-fence" },
+      { "src": "front-window-box-flowers.jpg", "w": 1002, "h": 456, "title": "A Full Window Box", "alt": "White window box with red and purple flowers and trailing ivy on a brick house", "post": "small-front-yard-garden-ideas", "at": "6-hang-a-window-box" },
+      { "src": "small-flowering-tree-front-yard.jpg", "w": 714, "h": 482, "title": "One Small Flowering Tree", "alt": "Small tree covered in white spring blossoms with a ring of mulch around its trunk", "post": "small-front-yard-garden-ideas", "at": "7-plant-one-small-tree" },
+      { "src": "front-steps-potted-flowers.jpg", "w": 642, "h": 482, "title": "Grouped Pots by the Steps", "alt": "Terracotta pots of pink, white and orange flowers grouped at the side of the front steps", "post": "small-front-yard-garden-ideas", "at": "8-group-pots-by-the-steps" },
+      { "src": "tulips-around-front-yard-tree.jpg", "w": 772, "h": 482, "title": "Tulips Around a Tree", "alt": "Ring of yellow and orange tulips around the base of a tree in a front yard", "post": "small-front-yard-garden-ideas", "at": "9-plant-a-ring-of-bulbs-around-a-tree" },
+      { "src": "shady-front-yard-ferns-hostas.jpg", "w": 838, "h": 482, "title": "Ferns and Hostas in Shade", "alt": "White-edged hostas, green ferns and purple coral bells between mossy stones in a shady bed", "post": "small-front-yard-garden-ideas", "at": "10-turn-a-shady-corner-into-a-fern-garden" },
+      { "src": "front-door-climbing-vine.jpg", "w": 714, "h": 490, "title": "Clematis by the Front Door", "alt": "Purple clematis climbing a wooden trellis beside a gray-green front door", "post": "small-front-yard-garden-ideas", "at": "11-let-a-climber-soften-the-walls" },
+      { "src": "creeping-phlox-groundcover.jpg", "w": 760, "h": 490, "title": "Creeping Phlox on a Slope", "alt": "Pink and purple creeping phlox covering a slope beside a sidewalk", "post": "small-front-yard-garden-ideas", "at": "12-cover-a-slope-with-creeping-phlox" },
+      { "src": "front-yard-path-lights.jpg", "w": 656, "h": 490, "title": "Path Lights at Dusk", "alt": "Curved front path at dusk with low lantern lights, white hydrangeas and glowing house windows", "post": "small-front-yard-garden-ideas", "at": "13-light-the-way-in" },
+      { "src": "front-porch-seating.jpg", "w": 838, "h": 490, "title": "Two Chairs on the Porch", "alt": "Two wooden chairs with striped cushions and a small table on a front porch with potted plants", "post": "small-front-yard-garden-ideas", "at": "14-make-room-for-a-chair-or-two" },
+      { "src": "small-topiary-ideas-front-door.jpg", "w": 1000, "h": 1500, "focus": "50% 78%", "title": "Boxwood Balls in Terracotta", "alt": "Two boxwood ball topiaries in terracotta pots and an ivy heart topiary beside a wooden front door", "post": "small-topiary-ideas", "at": "2-front-door-pairs" }
+    ]
+  },
+  {
+    "id": "backyards",
+    "title": "Backyards & Patios",
+    "text": "Layouts, paths and seating for small outdoor spaces.",
+    "shape": "large",
+    "cover": "small-backyard-patio-garden-layout.jpg",
+    "photos": [
+      { "src": "small-backyard-garden-layout.jpg", "w": 1024, "h": 1536, "title": "Patio, Beds and Lawn in One Yard", "alt": "Small backyard garden layout with a stone patio, raised vegetable beds, a lawn, and a stepping-stone path along a wooden fence", "post": "small-backyard-garden-layout", "at": "4-divide-the-yard-into-zones" },
+      { "src": "small-backyard-patio-garden-layout.jpg", "w": 770, "h": 886, "title": "A Brick Patio for Two", "alt": "Small brick patio with a bistro table and chairs next to the house, surrounded by flower beds and a picket fence", "post": "small-backyard-garden-layout", "at": "2-patio-near-the-house-garden-beyond" },
+      { "src": "curved-garden-path-small-backyard.jpg", "w": 832, "h": 1248, "title": "A Winding Stone Path", "alt": "Curved stepping-stone path winding through lush flower borders toward a garden arbor", "post": "small-backyard-garden-layout", "at": "5-curved-paths-and-borders" },
+      { "src": "built-in-bench-planters-small-backyard.jpg", "w": 832, "h": 1248, "title": "A Bench With Built-In Planters", "alt": "Wooden garden bench with built-in flower planters on both ends along a wooden fence", "post": "small-backyard-garden-layout", "at": "10-built-in-seating-with-planters" },
+      { "src": "spiral-topiary-small-backyard-patio.webp", "w": 832, "h": 1248, "title": "A Sofa Corner With Green Walls", "alt": "Cozy small backyard with a sectional, string lights, a vertical flower wall, and fence planters", "post": "small-backyard-garden-layout", "at": "6-go-vertical" },
+      { "src": "cube-boxwood-topiary-modern-planter.webp", "w": 1024, "h": 1536, "title": "Cube Boxwood in a Black Planter", "alt": "Cube-shaped boxwood topiary in a matte black square planter on a modern patio", "post": "small-topiary-ideas", "at": "10-square--cube-topiaries" }
+    ]
+  },
+  {
+    "id": "balconies",
+    "title": "Balconies",
+    "text": "Ways to fit seating, flowers and even a few vegetables outside an apartment.",
+    "shape": "tall",
+    "cover": "balcony-railing-planters-pink-flowers.jpg",
+    "photos": [
+      { "src": "balcony-seating-area-with-potted-tree.jpg", "w": 638, "h": 960, "title": "A Cozy Corner Sofa", "alt": "Balcony with a wicker corner sofa, a potted tree, and pink and white flowers around a wooden coffee table", "post": "balcony-garden-ideas", "at": "1-create-an-outdoor-living-room" },
+      { "src": "narrow-balcony-bistro-table.jpg", "w": 554, "h": 880, "title": "A Folding Bistro Set", "alt": "Folding wooden bistro table and chairs on a narrow balcony with railing planters and a trailing plant", "post": "balcony-garden-ideas", "at": "2-fit-a-bistro-set-on-a-narrow-balcony" },
+      { "src": "balcony-wall-shelves-with-plants.jpg", "w": 562, "h": 1010, "title": "Plant Shelves on the Wall", "alt": "Three wooden wall shelves filled with flowering and trailing plants in terracotta and white pots", "post": "balcony-garden-ideas", "at": "3-grow-up-with-wall-shelves" },
+      { "src": "balcony-railing-planters-pink-flowers.jpg", "w": 628, "h": 980, "title": "Flowers on the Railing", "alt": "Gray railing planters overflowing with bright pink flowers on a sunny balcony", "post": "balcony-garden-ideas", "at": "4-fill-the-railing-with-flowers" },
+      { "src": "balcony-grouped-container-plants.jpg", "w": 638, "h": 990, "title": "Pots in Different Heights", "alt": "Group of pots with a small olive tree, purple lavender, and pink and white flowers on a balcony floor", "post": "balcony-garden-ideas", "at": "5-group-pots-in-different-heights" },
+      { "src": "balcony-tomato-basil-container-garden.jpg", "w": 554, "h": 1120, "title": "Tomatoes and Basil in Pots", "alt": "Tomato plant on bamboo stakes beside large pots of basil and other herbs on a balcony", "post": "balcony-garden-ideas", "at": "6-plant-a-mini-kitchen-garden" },
+      { "src": "shady-balcony-fern-and-ivy.jpg", "w": 562, "h": 1120, "title": "A Shady Fern Corner", "alt": "Shady balcony corner with a hanging fern, climbing ivy, and a wooden armchair with green cushions", "post": "balcony-garden-ideas", "at": "7-make-a-shady-green-retreat" },
+      { "src": "balcony-string-lights-evening.jpg", "w": 628, "h": 1092, "title": "String Lights After Dark", "alt": "Balcony at night with string lights, lanterns, cushions, and potted plants", "post": "balcony-garden-ideas", "at": "8-light-it-up-for-the-evening" }
+    ]
+  },
+  {
+    "id": "indoors",
+    "title": "Indoor Plants",
+    "text": "Windowsills, shelves and corners filled with green.",
+    "shape": "square",
+    "cover": "hanging-pothos-pink-flowers-windowsill.jpg",
+    "photos": [
+      { "src": "trailing-plants-wall-shelves.jpg", "w": 620, "h": 620, "title": "Trailing Plants on Shelves", "alt": "Trailing plants, a snake plant and a glowing lantern on two wooden wall shelves above a wooden sideboard", "post": "pothos-care-guide" },
+      { "src": "windowsill-plants-peace-lily-pothos.jpg", "w": 1240, "h": 992, "title": "A Peace Lily Windowsill", "alt": "Peace lily, pink flowers and trailing pothos in pots on a sunny wooden windowsill", "post": "how-to-grow-herbs-indoors", "at": "houseplants-that-can-share-your-windowsill" },
+      { "src": "plant-stand-snake-plant-lantern.jpg", "w": 619, "h": 619, "title": "A Plant Stand by the Chair", "alt": "Wooden plant stand with a trailing plant, a snake plant, orange flowers and a lantern beside a wicker chair", "post": "how-often-to-water-houseplants" },
+      { "src": "indoor-herbs-on-windowsill.jpg", "w": 1200, "h": 900, "title": "Herbs in Labeled Pots", "alt": "Basil, rosemary and thyme in labeled pots on a sunny wooden windowsill", "post": "how-to-grow-herbs-indoors", "at": "the-best-herbs-to-grow-indoors" },
+      { "src": "hanging-pothos-pink-flowers-windowsill.jpg", "w": 503, "h": 503, "title": "Hanging Pothos at the Window", "alt": "Pothos trailing from hanging pots above pink flowers and a lantern on a sunny windowsill", "post": "pothos-care-guide", "at": "light" },
+      { "src": "cactus-succulent-snake-plant-windowsill.jpg", "w": 505, "h": 505, "title": "Cactus, Succulent, Snake Plant", "alt": "A cactus, a succulent, a snake plant and a small trailing plant in pots on a windowsill", "post": "how-often-to-water-houseplants", "at": "watering-chart-for-common-houseplants" },
+      { "src": "blooming-christmas-cactus.jpg", "w": 1000, "h": 1172, "title": "A Christmas Cactus in Bloom", "alt": "Christmas cactus with bright pink flowers in a cream ceramic pot by a window", "post": "christmas-cactus-care" },
+      { "src": "basil-and-rosemary-shelf-by-window.jpg", "w": 505, "h": 505, "title": "Basil and Rosemary on a Shelf", "alt": "Basil in a white pot and rosemary in a woven basket on a shelf beside a window, with pothos trailing from above", "post": "how-to-grow-herbs-indoors", "at": "how-to-arrange-them" },
+      { "src": "peace-lily-ivy-window-corner.jpg", "w": 621, "h": 621, "title": "A Candlelit Window Corner", "alt": "Peace lily in a woven basket, pink flowers and trailing plants around a candle lantern by a window", "post": "how-often-to-water-houseplants" },
+      { "src": "cacti-and-succulents-sunny-window.jpg", "w": 619, "h": 619, "title": "Cacti in a Sunny Window", "alt": "Two cacti, a succulent and a trailing plant in pots on a round wooden tray by a window", "post": "how-often-to-water-houseplants", "at": "watering-chart-for-common-houseplants" },
+      { "src": "pothos-trailing-on-shelf.jpg", "w": 436, "h": 460, "title": "One Pothos, One Shelf", "alt": "Golden pothos trailing from a white pot on a wooden shelf", "post": "pothos-care-guide", "at": "pruning-for-a-fuller-plant" },
+      { "src": "indoor-mini-topiary-kitchen-counter.webp", "w": 1024, "h": 1536, "focus": "50% 32%", "title": "A Mini Topiary in the Kitchen", "alt": "Mini ball topiary tree in a black pot on a marble kitchen counter by a sunny window", "post": "small-topiary-ideas", "at": "12-indoor-mini-topiaries" }
+    ]
+  }
+]
