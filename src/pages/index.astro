@@ -119,6 +119,20 @@ const spots = [
     </section>
   )}
 
+  <section class="block" id="design">
+    <a class="tool design" href="/garden-design">
+      <div class="text">
+        <h2>Want a plan for your own yard?</h2>
+        <p>Soon you can send us photos of your yard, patio or balcony. We’ll draw a simple layout and choose plants that suit it, for free.</p>
+        <span class="read">See how it will work</span>
+      </div>
+      <div class="pair">
+        <img src="/images/uploads/small-backyard-garden-layout.jpg" alt="" loading="lazy" />
+        <img class="plan" src="/images/uploads/backyard-garden-plan.svg" alt="" loading="lazy" />
+      </div>
+    </a>
+  </section>
+
   <section class="block" id="welcome">
     <div class="welcome">
       <img class="face" src="/images/uploads/yardwhim-profile.webp" alt="Smiling woman with long brown hair and a black blazer" width="360" height="360" loading="lazy" />
@@ -253,6 +267,9 @@ const spots = [
   .tool p { margin: 0; }
   .tool:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
   .tool .read { margin-top: 14px; }
+  .design { grid-template-columns: 1.25fr 1fr; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; }
+  .design .plan { padding: 14px; object-fit: contain; background: #fbf9f2; }
   .featured { display: grid; grid-template-columns: 1.25fr 1fr; }
   .featured img, .featured .blank { width: 100%; height: 100%; min-height: 340px; max-height: 460px; object-fit: cover; }
   .featured .text { display: flex; flex-direction: column; justify-content: center; padding: 36px; }
@@ -291,6 +308,8 @@ const spots = [
     .tool { grid-template-columns: 1fr; }
     .tool img { height: 170px; }
     .tool .text { padding: 22px 20px; }
+    .design .pair { order: -1; }
+    .design img { height: 210px; }
     .featured { grid-template-columns: 1fr; }
     .featured img, .featured .blank { height: 230px; min-height: 0; }
     .featured .text { padding: 24px 20px; }
@@ -316,6 +335,7 @@ const spots = [
     $('#look').hidden = searching;
     $('#welcome').hidden = searching;
     $('#tool').hidden = searching;
+    $('#design').hidden = searching;
     for (const id of ['#latest', '#others']) {
       const section = $(id);
       if (!section) continue;
