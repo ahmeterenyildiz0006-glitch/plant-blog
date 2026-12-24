@@ -1,0 +1,191 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import sections from '../gallery.json';
+
+const folder = '/images/uploads/';
+const posts = new Map((await getCollection('blog', (p) => !p.data.draft)).map((p) => [p.id, p.data.title]));
+
+// Each photo opens its guide; without a published guide it opens the photo itself
+const view = (p) => {
+  const guide = posts.get(p.post);
+  const page = guide ? `/blog/${p.post}/` : '/gallery/';
+  const pin = new URLSearchParams({
+    url: new URL(page, Astro.site).href,
+    media: new URL(folder + p.src, Astro.site).href,
+    description: p.title,
+  });
+  return {
+    guide,
+    href: guide ? page + (p.at ? `#${p.at}` : '') : folder + p.src,
+    pin: `https://www.pinterest.com/pin/create/button/?${pin}`,
+  };
+};
+---
+<Base title="Garden Ideas Gallery: Yards, Balconies & Indoor Plants" description="Browse pictures of small front yards, backyards, balconies and indoor plants, each with a guide that shows you how to get the look." image="/images/uploads/small-front-yard-garden-ideas.jpg">
+  <div class="gal-top" slot="hero">
+    <div class="wrap gal-hero">
+      <div class="gal-text">
+        <h1>Garden Ideas Gallery</h1>
+        <p>Find a look you like, then open the picture for the guide behind it.</p>
+      </div>
+      <nav class="gal-nav" aria-label="Gallery sections">
+        {sections.map((s) => (
+          <a href={`#${s.id}`}><img src={folder + s.cover} alt="" /><span>{s.title}</span></a>
+        ))}
+      </nav>
+    </div>
+  </div>
+
+  {sections.map((s, i) => (
+    <section class="gal-section" id={s.id} aria-labelledby={`${s.id}-title`}>
+      <h2 id={`${s.id}-title`}>{s.title}</h2>
+      <p>{s.text}</p>
+      <ul class:list={['gal-grid', s.shape]}>
+        {s.photos.map((p, n) => {
+          const v = view(p);
+          return (
+            <li>
+              <a class="gal-photo" href={v.href} data-src={folder + p.src} data-guide={v.guide} data-pin={v.pin}>
+                <img src={folder + p.src} alt={p.alt} width={p.w} height={p.h} loading={i === 0 && n < 3 ? 'eager' : 'lazy'} style={p.focus && `object-position: ${p.focus}`} />
+                <span>{p.title}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+
+  <dialog class="gal-view" aria-labelledby="gal-view-title">
+    <div class="gal-stage"><img alt="" /></div>
+    <div class="gal-info">
+      <h2 id="gal-view-title"></h2>
+      <div class="gal-more">
+        <p></p>
+        <a class="gal-read">Read the guide</a>
+      </div>
+      <a class="gal-save" target="_blank" rel="noopener">Save to Pinterest</a>
+      <div class="gal-move">
+        <button type="button" data-step="-1">Previous</button>
+        <button type="button" data-step="1">Next</button>
+      </div>
+    </div>
+    <button class="gal-close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </dialog>
+</Base>
+
+<style>
+  .gal-top { color: #f7f5ef; background: #1d3a28; }
+  .gal-hero { display: grid; grid-template-columns: 1fr 560px; gap: 48px; align-items: center; padding-top: 40px; padding-bottom: 32px; }
+  .gal-text h1 { margin: 0 0 14px; font-size: clamp(2.2rem, 4.2vw, 3.2rem); line-height: 1.12; }
+  .gal-text p { max-width: 36ch; margin: 0; color: #d5e0d3; font-size: 1.15rem; }
+  .gal-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .gal-nav a { margin: 0; color: #f7f5ef; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; }
+  .gal-nav img { width: 100%; height: 190px; margin-bottom: 10px; object-fit: cover; border-radius: 999px 999px 10px 10px; }
+  .gal-nav a:hover { color: #f6d77a; }
+  .gal-nav a:focus-visible { outline: 3px solid #8fcf8a; outline-offset: 5px; border-radius: 10px; }
+
+  .gal-section { padding-top: 52px; scroll-margin-top: 0; }
+  .gal-section h2 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
+  .gal-section > p { margin: 6px 0 22px; color: var(--muted); font-size: 1.05rem; }
+  .gal-section:last-of-type { padding-bottom: 32px; }
+
+  .gal-grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 22px 18px; margin: 0; padding: 0; list-style: none; }
+  .wide { --cols: 3; --shape: 3 / 2; }
+  .large { --cols: 3; --shape: 4 / 5; }
+  .tall { --cols: 4; --shape: 2 / 3; }
+  .square { --cols: 4; --shape: 1; }
+  .gal-photo { display: block; color: inherit; font-weight: 600; line-height: 1.35; text-decoration: none; }
+  .gal-photo img { width: 100%; height: auto; aspect-ratio: var(--shape); margin-bottom: 8px; object-fit: cover; background: var(--green-light); border-radius: var(--radius); transition: filter .2s; }
+  .gal-photo:hover { color: var(--green); }
+  .gal-photo:hover img { filter: brightness(1.07); }
+  .gal-photo:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; border-radius: var(--radius); }
+
+  .gal-view { width: min(1040px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; color: var(--text); background: var(--surface); border: 0; border-radius: var(--radius); overflow: auto; overscroll-behavior: contain; }
+  .gal-view[open] { display: grid; grid-template-columns: 1fr 290px; height: min(660px, calc(100dvh - 32px)); }
+  .gal-view::backdrop { background: #0d1e13d9; }
+  .gal-stage { display: grid; place-items: center; min-height: 0; background: #14291c; }
+  .gal-stage img { width: auto; max-width: 100%; max-height: min(660px, calc(100dvh - 32px)); }
+  .gal-info { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 64px 24px 24px; }
+  .gal-info h2 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+  .gal-more p { margin: 0 0 14px; color: var(--muted); line-height: 1.45; }
+  .gal-read { display: inline-block; padding: 10px 20px; color: var(--surface); background: var(--green); border-radius: 10px; font-weight: 700; text-decoration: none; }
+  .gal-read:hover { filter: brightness(1.1); }
+  .gal-save { padding: 4px 0; font-weight: 600; }
+  .gal-move { display: flex; gap: 8px; margin-top: auto; padding-top: 16px; }
+  .gal-move button { padding: 9px 16px; font: inherit; font-weight: 700; color: var(--green); background: var(--green-light); border: 0; border-radius: 10px; cursor: pointer; }
+  .gal-close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; color: var(--text); background: var(--surface); border: 0; border-radius: 50%; cursor: pointer; }
+  .gal-close:hover, .gal-move button:hover { background: var(--green); color: var(--surface); }
+  .gal-view :is(a, button):focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+
+  @media (max-width: 900px) {
+    .gal-hero { grid-template-columns: 1fr; gap: 26px; padding-top: 32px; padding-bottom: 26px; }
+    .gal-nav { gap: 12px; }
+    .gal-grid { gap: 18px 12px; }
+    .tall, .square { --cols: 3; }
+  }
+  @media (max-width: 700px) {
+    .gal-section { padding-top: 40px; }
+    .gal-nav img { height: 118px; }
+    .gal-nav a { font-size: .9rem; }
+    .gal-grid { --cols: 2; }
+    .gal-photo { font-size: .96rem; }
+    .wide li:first-child { grid-column: 1 / -1; }
+    .gal-view[open] { grid-template-columns: 1fr; height: fit-content; }
+    .gal-stage, .gal-stage img { max-height: min(100vw, 54dvh); }
+    .gal-stage { height: min(100vw, 54dvh); }
+    .gal-info { gap: 12px; padding: 18px 18px 20px; }
+    .gal-move { width: 100%; padding-top: 6px; }
+    .gal-move button { flex: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .gal-photo img { transition: none; } }
+</style>
+
+<style is:global>
+  html:has(.gal-view[open]) { overflow: hidden; scrollbar-gutter: stable; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<script>
+  const photos = [...document.querySelectorAll('.gal-photo')];
+  const dialog = document.querySelector('.gal-view');
+  const find = (selector) => dialog.querySelector(selector);
+  let current = 0;
+
+  const show = (index) => {
+    current = (index + photos.length) % photos.length;
+    const link = photos[current];
+    const { src, guide, pin } = link.dataset;
+    const large = find('.gal-stage img');
+    large.src = src;
+    large.alt = link.querySelector('img').alt;
+    find('h2').textContent = link.querySelector('span').textContent;
+    find('.gal-more').hidden = !guide;
+    find('.gal-more p').textContent = guide ?? '';
+    find('.gal-read').href = link.getAttribute('href');
+    find('.gal-save').href = pin;
+  };
+
+  photos.forEach((link, index) => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      show(index);
+      dialog.showModal();
+    });
+  });
+  dialog.addEventListener('click', (e) => {
+    const step = e.target.closest('[data-step]');
+    if (step) show(current + Number(step.dataset.step));
+    else if (e.target === dialog || e.target.closest('.gal-close')) dialog.close();
+  });
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+  dialog.addEventListener('close', () => photos[current].focus());
+</script>
