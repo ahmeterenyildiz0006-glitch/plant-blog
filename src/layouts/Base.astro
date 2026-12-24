@@ -8,6 +8,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
 const menu = [
   ...SITE.categories.map((c) => ({ label: c, href: `/category/${slugify(c)}` })),
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Garden Design', href: '/garden-design' },
   { label: 'About', href: '/about' },
 ];
@@ -70,6 +71,7 @@ const menu = [
           <h2>Pages</h2>
           <ul>
             <li><a href="/">Articles</a></li>
+            <li><a href="/gallery">Gallery</a></li>
             <li><a href="/tools/watering-calculator">Watering Calculator</a></li>
             <li><a href="/garden-design">Garden Design</a></li>
             <li><a href="/about">About</a></li>
@@ -92,13 +94,13 @@ const menu = [
   .logo img { width: auto; height: clamp(40px, 13.3vw, 50px); }
   .logo:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
   .footer-logo { width: auto; height: 170px; margin: 0 0 16px -8px; }
-  .menu { display: flex; gap: 6px; }
-  .menu a { margin: 0; padding: 8px 12px; border-radius: 999px; font-weight: 600; }
+  .menu { display: flex; gap: 4px; }
+  .menu a { margin: 0; padding: 8px 10px; border-radius: 999px; font-weight: 600; }
   .menu a:hover { background: var(--green-light); color: var(--green); }
   .menu a[aria-current] { background: var(--green-light); color: var(--green); }
   .menu a:focus-visible, .menu-button:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
   .menu-button { display: none; align-items: center; gap: 8px; padding: 9px 16px; font: inherit; font-weight: 700; color: var(--green); background: var(--green-light); border: 0; border-radius: 999px; cursor: pointer; }
-  @media (max-width: 1040px) {
+  @media (max-width: 1080px) {
     .menu-button { display: inline-flex; }
     .menu { display: none; flex-direction: column; gap: 2px; width: 100%; }
     .menu.open { display: flex; }
