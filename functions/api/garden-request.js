@@ -39,14 +39,10 @@ export async function onRequestPost({ request, env }) {
   if (form.has('confirm_request')) return answer(400, 'We couldn’t read your request.');
 
   const read = (name, max) => String(form.get(name) ?? '').trim().slice(0, max);
-  const width = Number(read('width', 10));
-  const length = Number(read('length', 10));
-  const unit = read('unit', 2) === 'm' ? 'm' : 'ft';
   const sun = SUN[read('sun', 10)] ?? SUN.unsure;
-  const location = read('location', 120).replace(/\s+/g, ' ');
   const wishes = read('wishes', 1500);
   const email = read('email', 254);
-  if (!(width > 0) || !(length > 0) || !location || !wishes || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(email)) {
+  if (!wishes || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(email)) {
     return answer(400, 'Some details are missing.');
   }
 
@@ -66,16 +62,13 @@ export async function onRequestPost({ request, env }) {
     );
   }
 
-  const size = `${width} × ${length} ${unit}`;
   const message = JSON.stringify({
     from: FROM,
     to: env.MAIL_TO,
     reply_to: email,
-    subject: `Garden request: ${location}, ${size}`,
+    subject: `Garden request from ${email}`,
     text: [
-      `Size: ${size}`,
       `Sun: ${sun}`,
-      `Location: ${location}`,
       `Email: ${email}`,
       `Photos: ${files.length}`,
       '',
