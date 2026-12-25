@@ -1,0 +1,396 @@
+---
+// Photo request form for /garden-design. functions/api/garden-request.js receives it.
+---
+
+<section class="gp" id="send-photos" aria-labelledby="gp-title">
+  <div class="gp-done" hidden>
+    <h2 tabindex="-1">We have your photos</h2>
+    <p>We’ll send your plan to <b class="gp-sent-to"></b>.</p>
+  </div>
+
+  <form class="gp-form" action="/api/garden-request" method="post" enctype="multipart/form-data">
+    <h2 id="gp-title">Send us your yard</h2>
+    <!-- People never see this box; bots that tick everything are turned away. -->
+    <input name="confirm_request" type="checkbox" tabindex="-1" aria-hidden="true" hidden />
+
+    <div class="gp-cols">
+      <div class="gp-photos" role="group" aria-labelledby="gp-photos-title">
+        <h3 id="gp-photos-title">Your photos</h3>
+        <p class="gp-hint" id="gp-photos-hint">Up to 6. Daylight shots from different corners work best.</p>
+        <ul class="gp-grid">
+          <li class="gp-add">
+            <input
+              id="gp-input"
+              name="photos"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              aria-describedby="gp-photos-hint gp-photos-error"
+            />
+            <label for="gp-input">
+              <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 42V22a16 16 0 0 1 32 0v20z"></path>
+                <path d="M8 36c6-7 11-7 16-1s10 5 16-3"></path>
+                <path d="M24 14v12M18 20h12"></path>
+              </svg>
+              <span class="gp-add-text">Choose photos</span>
+              <span class="gp-add-drop">or drop them here</span>
+            </label>
+          </li>
+        </ul>
+        <p class="gp-error" id="gp-photos-error" role="alert"></p>
+        <p class="gp-hint gp-private" hidden>We remove location data from your photos before they’re sent.</p>
+      </div>
+
+      <div class="gp-details">
+        <h3>Your space</h3>
+
+        <div class="gp-size" role="group" aria-labelledby="gp-size-label">
+          <span class="gp-label" id="gp-size-label">Size</span>
+          <div class="gp-size-row">
+            <input id="gp-width" name="width" type="number" min="1" step="any" inputmode="decimal" placeholder="Width" aria-label="Width" aria-describedby="gp-size-error" required />
+            <span aria-hidden="true">×</span>
+            <input id="gp-length" name="length" type="number" min="1" step="any" inputmode="decimal" placeholder="Length" aria-label="Length" aria-describedby="gp-size-error" required />
+            <select id="gp-unit" name="unit" aria-label="Unit">
+              <option value="ft">feet</option>
+              <option value="m">meters</option>
+            </select>
+          </div>
+          <p class="gp-error" id="gp-size-error"></p>
+        </div>
+
+        <div>
+          <label class="gp-label" for="gp-sun">Sun in summer</label>
+          <select id="gp-sun" name="sun">
+            <option value="unsure">Not sure</option>
+            <option value="full">Full sun, 6 hours or more</option>
+            <option value="part">Part sun, 3 to 6 hours</option>
+            <option value="shade">Mostly shade, under 3 hours</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="gp-label" for="gp-location">City or ZIP code</label>
+          <input id="gp-location" name="location" type="text" autocomplete="address-level2" aria-describedby="gp-location-hint gp-location-error" required />
+          <p class="gp-hint" id="gp-location-hint">So the plants suit your climate.</p>
+          <p class="gp-error" id="gp-location-error"></p>
+        </div>
+
+        <div>
+          <label class="gp-label" for="gp-wishes">What would you like to do there?</label>
+          <textarea id="gp-wishes" name="wishes" rows="3" maxlength="1500" placeholder="Grow vegetables, eat outside, keep some lawn for the dog" aria-describedby="gp-wishes-error" required></textarea>
+          <p class="gp-error" id="gp-wishes-error"></p>
+        </div>
+
+        <div>
+          <label class="gp-label" for="gp-email">Email for your plan</label>
+          <input id="gp-email" name="email" type="email" autocomplete="email" aria-describedby="gp-email-error" required />
+          <p class="gp-error" id="gp-email-error"></p>
+        </div>
+
+        <button class="gp-send" type="submit">Send my photos</button>
+        <p class="gp-error gp-send-error" role="alert"></p>
+      </div>
+    </div>
+  </form>
+</section>
+
+<!-- Global because the photo tiles are created in the browser; every class starts with gp-. -->
+<style is:global>
+  .gp {
+    --gp-line: #7f8c7d;
+    --gp-error: #a3281c;
+    --gp-button: #1d3a28;
+    --gp-button-text: #f7f5ef;
+    margin-top: 64px;
+    scroll-margin-top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  @media (prefers-color-scheme: dark) {
+    .gp { --gp-line: #6f7f6d; --gp-error: #ffab9d; --gp-button: #f6d77a; --gp-button-text: #1d3a28; }
+  }
+  .gp [hidden] { display: none; }
+  .gp h2 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
+  .gp h3 { margin: 0; font-size: 1.25rem; line-height: 1.3; }
+  .gp-form > h2 { padding: 30px 36px 24px; }
+  .gp-cols { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  .gp-photos { background: var(--green-light); padding: 28px 36px 32px; }
+  .gp-photos.gp-over { box-shadow: inset 0 0 0 3px var(--green); }
+  .gp-details { display: grid; gap: 18px; align-content: start; padding: 28px 36px 36px; border-top: 1px solid var(--border); }
+  .gp-hint { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+  .gp-error { margin: 6px 0 0; color: var(--gp-error); font-size: .95rem; font-weight: 600; }
+  .gp-error:empty { display: none; }
+
+  /* Photo tiles repeat the arch from the top of the page. */
+  .gp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .gp-tile, .gp-add { position: relative; aspect-ratio: 3 / 4; }
+  .gp-tile img, .gp-wait { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 999px 999px 8px 8px; background: var(--surface); }
+  .gp-wait { display: grid; place-items: center; color: var(--muted); font-size: .9rem; }
+  .gp-remove { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .gp-remove svg { padding: 6px; width: 30px; height: 30px; border-radius: 50%; background: #1d3a28; color: #fff; }
+  .gp-remove:hover svg { background: #a3281c; }
+  .gp-add input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .gp-add label { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 12px 8px; border: 2px dashed var(--green); border-radius: 999px 999px 8px 8px; background: var(--surface); color: var(--green); text-align: center; line-height: 1.3; cursor: pointer; }
+  .gp-add label:hover { border-style: solid; }
+  .gp-add-text { margin-top: 8px; font-weight: 700; }
+  .gp-add-drop { color: var(--muted); font-size: .95rem; }
+  .gp-grid:not(.gp-has) { grid-template-columns: minmax(0, 300px); justify-content: center; }
+  .gp-grid:not(.gp-has) .gp-add-text { margin-top: 14px; font-size: 1.2rem; }
+  .gp-has .gp-add-drop { display: none; }
+  .gp-has .gp-add svg { width: 34px; height: 34px; }
+  .gp-full .gp-add { display: none; }
+  @media (hover: none) { .gp-add-drop { display: none; } }
+  .gp-private { margin-top: 18px; }
+
+  .gp-label { display: block; margin-bottom: 6px; font-weight: 600; }
+  .gp-details input, .gp-details select, .gp-details textarea { width: 100%; min-height: 46px; padding: 9px 12px; border: 1px solid var(--gp-line); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; line-height: 1.5; }
+  .gp-details select { padding-left: 8px; }
+  .gp-details textarea { display: block; resize: vertical; }
+  .gp-details ::placeholder { color: var(--muted); opacity: 1; }
+  .gp-details [aria-invalid="true"] { border-color: var(--gp-error); box-shadow: inset 0 0 0 1px var(--gp-error); }
+  .gp-size-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1.1fr); gap: 8px; align-items: center; }
+  .gp-send { justify-self: start; min-height: 50px; padding: 11px 26px; border: 0; border-radius: 10px; background: var(--gp-button); color: var(--gp-button-text); font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+  .gp-send:hover { filter: brightness(1.12); }
+  .gp-send[aria-disabled="true"] { opacity: .7; cursor: progress; }
+  .gp-send-error { margin-top: -6px; }
+  .gp :is(input, select, textarea, button):focus-visible, .gp-add input:focus-visible + label { outline: 3px solid var(--green); outline-offset: 2px; }
+
+  .gp-done { padding: 48px 36px; }
+  .gp-done h2:focus { outline: none; }
+  .gp-done p { margin: 10px 0 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+
+  @media (max-width: 900px) {
+    .gp-cols { grid-template-columns: minmax(0, 1fr); }
+    .gp-details { border-top: 0; }
+  }
+  @media (max-width: 560px) {
+    .gp { margin-top: 48px; }
+    .gp-form > h2 { padding: 24px 20px 18px; }
+    .gp-photos { padding: 22px 20px 26px; }
+    .gp-details { padding: 24px 20px 26px; }
+    .gp-grid { gap: 10px; }
+    .gp-grid:not(.gp-has) { grid-template-columns: minmax(0, 220px); }
+    .gp-has .gp-add-text { font-size: .9rem; }
+    .gp-send { width: 100%; }
+    .gp-done { padding: 36px 20px; }
+  }
+  @media (max-width: 400px) {
+    .gp-size-row { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+    .gp-size-row select { grid-column: 1 / -1; }
+  }
+</style>
+
+<script>
+  const MAX_PHOTOS = 6;
+  const MAX_SIDE = 1600; // px, enough to read a yard and small enough to send from a phone
+
+  const section = document.querySelector('.gp');
+  const form = section.querySelector('.gp-form');
+  const panel = section.querySelector('.gp-photos');
+  const grid = section.querySelector('.gp-grid');
+  const addTile = section.querySelector('.gp-add');
+  const input = section.querySelector('#gp-input');
+  const photoError = section.querySelector('#gp-photos-error');
+  const sendButton = section.querySelector('.gp-send');
+  const sendError = section.querySelector('.gp-send-error');
+
+  let photos = [];
+  let queue = Promise.resolve();
+  let sending = false;
+
+  form.noValidate = true;
+  section.querySelector('.gp-private').hidden = false;
+
+  // Redrawing the photo shrinks it, applies its rotation and drops its metadata (GPS included).
+  async function shrink(file) {
+    const image = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const scale = Math.min(1, MAX_SIDE / Math.max(image.width, image.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.width * scale));
+    canvas.height = Math.max(1, Math.round(image.height * scale));
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    image.close();
+    const blob = await new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.8));
+    if (!blob) throw new Error('Could not encode the photo');
+    return blob;
+  }
+
+  function refresh() {
+    grid.classList.toggle('gp-has', photos.length > 0);
+    grid.classList.toggle('gp-full', photos.length >= MAX_PHOTOS);
+    section.querySelector('.gp-add-text').textContent = photos.length ? 'Add more' : 'Choose photos';
+    photos.forEach((photo, i) => {
+      photo.tile.querySelector('button').setAttribute('aria-label', `Remove photo ${i + 1}`);
+      const img = photo.tile.querySelector('img');
+      if (img) img.alt = `Your photo ${i + 1}`;
+    });
+  }
+
+  function remove(photo) {
+    const at = photos.indexOf(photo);
+    if (at < 0) return;
+    photos.splice(at, 1);
+    photo.tile.remove();
+    if (photo.url) URL.revokeObjectURL(photo.url);
+    refresh();
+  }
+
+  function addTileFor(photo) {
+    const tile = document.createElement('li');
+    tile.className = 'gp-tile';
+    tile.innerHTML =
+      '<span class="gp-wait">Loading</span><button class="gp-remove" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    tile.querySelector('button').addEventListener('click', () => {
+      if (sending) return;
+      const at = photos.indexOf(photo);
+      remove(photo);
+      photoError.textContent = '';
+      const next = photos[Math.min(at, photos.length - 1)];
+      (next ? next.tile.querySelector('button') : input).focus();
+    });
+    photo.tile = tile;
+    grid.insertBefore(tile, addTile);
+  }
+
+  function addFiles(files) {
+    if (sending) return;
+    const fresh = [...files].filter(
+      (file) => !photos.some(({ file: old }) => old.name === file.name && old.size === file.size && old.lastModified === file.lastModified),
+    );
+    const room = MAX_PHOTOS - photos.length;
+    const extra = fresh.length - room;
+    photoError.textContent = extra > 0 ? `You can send up to ${MAX_PHOTOS} photos, so ${extra} ${extra === 1 ? 'wasn’t' : 'weren’t'} added.` : '';
+
+    for (const file of fresh.slice(0, room)) {
+      const photo = { file };
+      photos.push(photo);
+      addTileFor(photo);
+      // One at a time: several full-size photos at once can crash a phone's browser tab.
+      queue = queue.then(async () => {
+        if (!photos.includes(photo)) return;
+        try {
+          photo.blob = await shrink(file);
+        } catch {
+          remove(photo);
+          photoError.textContent = `${photoError.textContent} We couldn’t open “${file.name}”. Try a JPG or PNG.`.trim();
+          return;
+        }
+        if (!photos.includes(photo)) return;
+        photo.url = URL.createObjectURL(photo.blob);
+        const img = document.createElement('img');
+        img.src = photo.url;
+        photo.tile.querySelector('.gp-wait').replaceWith(img);
+        refresh();
+      });
+    }
+    refresh();
+  }
+
+  input.addEventListener('change', () => {
+    addFiles(input.files);
+    input.value = '';
+  });
+
+  // Photos can be dropped anywhere on the form. A near miss must not make the browser
+  // open the picture and lose what was typed.
+  const hasFiles = (event) => event.dataTransfer?.types.includes('Files');
+  window.addEventListener('dragover', (event) => {
+    if (!hasFiles(event)) return;
+    event.preventDefault();
+    panel.classList.toggle('gp-over', form.contains(event.target));
+  });
+  window.addEventListener('dragleave', (event) => {
+    if (!event.relatedTarget) panel.classList.remove('gp-over');
+  });
+  window.addEventListener('drop', (event) => {
+    if (!hasFiles(event)) return;
+    event.preventDefault();
+    panel.classList.remove('gp-over');
+    if (form.contains(event.target)) addFiles(event.dataTransfer.files);
+  });
+
+  const checks = [
+    { fields: ['gp-width', 'gp-length'], error: 'gp-size-error', text: 'Enter the width and length. A rough guess is fine.' },
+    { fields: ['gp-location'], error: 'gp-location-error', text: 'Enter your city or ZIP code.' },
+    { fields: ['gp-wishes'], error: 'gp-wishes-error', text: 'Tell us how you’d like to use the space.' },
+    { fields: ['gp-email'], error: 'gp-email-error', text: 'Enter an email address, like name@example.com.' },
+  ].map((check) => ({ ...check, fields: check.fields.map((id) => document.getElementById(id)), error: document.getElementById(check.error) }));
+
+  const isBad = (field) => !field.checkValidity() || !field.value.trim();
+
+  for (const { fields, error } of checks) {
+    for (const field of fields) {
+      field.addEventListener('input', () => {
+        if (!isBad(field)) field.removeAttribute('aria-invalid');
+        if (!fields.some((f) => f.hasAttribute('aria-invalid'))) error.textContent = '';
+      });
+    }
+  }
+
+  function firstProblem() {
+    let first = null;
+    if (!photos.length) {
+      if (!photoError.textContent) photoError.textContent = 'Add at least one photo of your yard.';
+      first = input;
+    }
+    for (const { fields, error, text } of checks) {
+      const bad = fields.filter(isBad);
+      error.textContent = bad.length ? text : '';
+      for (const field of fields) {
+        if (bad.includes(field)) field.setAttribute('aria-invalid', 'true');
+        else field.removeAttribute('aria-invalid');
+      }
+      first ??= bad[0] ?? null;
+    }
+    return first;
+  }
+
+  function setSending(on) {
+    sending = on;
+    sendButton.setAttribute('aria-disabled', String(on));
+    sendButton.textContent = on ? 'Sending…' : 'Send my photos';
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (sending) return;
+    sendError.textContent = '';
+    setSending(true);
+    await queue;
+
+    const problem = firstProblem();
+    if (problem) {
+      setSending(false);
+      problem.focus();
+      return;
+    }
+
+    const data = new FormData(form);
+    data.delete('photos');
+    photos.forEach((photo, i) => data.append('photos', photo.blob, `yard-${i + 1}.jpg`));
+
+    try {
+      const response = await fetch(form.action, { method: 'POST', body: data, signal: AbortSignal.timeout(120000) });
+      if (!response.ok) throw new Error(`Server answered ${response.status}`);
+    } catch {
+      setSending(false);
+      sendError.textContent = 'Your photos weren’t sent. Check your connection and try again; everything you added is still here.';
+      return;
+    }
+
+    const done = section.querySelector('.gp-done');
+    done.querySelector('.gp-sent-to').textContent = data.get('email');
+    photos.forEach((photo) => URL.revokeObjectURL(photo.url));
+    photos = [];
+    form.remove();
+    done.hidden = false;
+    section.removeAttribute('aria-labelledby');
+    done.querySelector('h2').focus();
+  });
+</script>
