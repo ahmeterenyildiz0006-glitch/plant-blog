@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import GardenPhotoForm from '../components/GardenPhotoForm.astro';
 ---
-<Base title="Free Garden Design From Your Photos" description="Send photos of your yard, patio or balcony and get a simple layout plan with plants that suit your light and climate. Requests open soon." image="/images/uploads/small-backyard-garden-layout.jpg">
+<Base title="Free Garden Design From Your Photos" description="Send photos of your yard, patio or balcony and get a simple layout plan with plants that suit your light and climate." image="/images/uploads/small-backyard-garden-layout.jpg">
   <div class="gd-top" slot="hero">
     <div class="gd-hero">
       <div class="gd-text">
         <h1><span>Show us your yard.</span> <span>Get a plan for it.</span></h1>
         <p>Send a few photos and tell us how you’d like to use the space. We’ll draw a simple layout and choose plants that suit your light and climate, for free.</p>
-        <p class="gd-soon">Requests open soon</p>
+        <a class="gd-send" href="#send-photos">Send your photos</a>
       </div>
       <div class="gd-pair">
         <figure class="gd-arch">
@@ -77,13 +78,15 @@ import Base from '../layouts/Base.astro';
   </div>
 
   <section class="gd-block">
-    <h2 class="gd-title">How it will work</h2>
+    <h2 class="gd-title">How it works</h2>
     <ol class="gd-steps">
       <li><span aria-hidden="true">1</span><div><h3>Take a few photos</h3><p>Stand in a corner in daylight so most of the space is in view.</p></div></li>
       <li><span aria-hidden="true">2</span><div><h3>Tell us about the space</h3><p>Its size, how much sun it gets and what you’d like to do there.</p></div></li>
       <li><span aria-hidden="true">3</span><div><h3>Get your plan by email</h3><p>A drawing and a plant list you can take to the garden center.</p></div></li>
     </ol>
   </section>
+
+  <GardenPhotoForm />
 
   <section class="gd-block">
     <div class="gd-get">
@@ -98,7 +101,7 @@ import Base from '../layouts/Base.astro';
 
   <section class="gd-block gd-last">
     <h2 class="gd-title">Start planning now</h2>
-    <p>We’re not taking requests yet. Until we do, these guides can help you sketch out your space:</p>
+    <p>While you wait for your plan, these guides can help you sketch out your space:</p>
     <ul>
       <li><a href="/blog/small-backyard-garden-layout">Small Backyard Garden Layout: 12 Smart Ideas</a></li>
       <li><a href="/blog/balcony-garden-ideas">Garden Designs for Small Balconies</a></li>
@@ -113,7 +116,9 @@ import Base from '../layouts/Base.astro';
   .gd-text h1 { margin: 0 0 16px; font-size: clamp(2.2rem, 3.7vw, 3rem); line-height: 1.14; }
   .gd-text h1 span { display: inline-block; }
   .gd-text p { max-width: 46ch; margin: 0; color: #d5e0d3; font-size: 1.15rem; }
-  .gd-text .gd-soon { margin-top: 28px; padding: 9px 20px; color: #1d3a28; background: #f6d77a; border-radius: 10px; font-size: 1.05rem; font-weight: 700; }
+  .gd-send { margin-top: 28px; padding: 9px 20px; color: #1d3a28; background: #f6d77a; border-radius: 10px; font-size: 1.05rem; font-weight: 700; text-decoration: none; }
+  .gd-send:hover { background: #ffe594; }
+  .gd-send:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
   .gd-pair { display: grid; grid-template-columns: 1fr 1.12fr; gap: 20px; align-items: end; padding-top: 56px; }
   .gd-pair figure { position: relative; margin: 0; }
