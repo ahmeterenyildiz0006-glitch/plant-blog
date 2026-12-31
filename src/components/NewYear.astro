@@ -1,0 +1,167 @@
+---
+// New Year decorations for the homepage: garland, snow, bauble caps and a countdown.
+// They show from December 26 to January 6 (the visitor's own date) and come back every year.
+// To remove them for good, delete this file and the NewYear lines in pages/index.astro.
+---
+<script is:inline>
+  (() => {
+    const now = new Date();
+    const day = now.getDate();
+    if ((now.getMonth() === 11 && day >= 26) || (now.getMonth() === 0 && day <= 6)) {
+      document.documentElement.classList.add('new-year');
+    }
+  })();
+</script>
+
+<button class="ny-hello" type="button">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="#ffd166" aria-hidden="true"><path d="M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6-2.6 7.9-2.6-7.9L1.5 12l7.9-2.6z" /></svg>
+  <span class="ny-text">Happy New Year from Yardwhim!</span>
+</button>
+<div class="ny-decor" aria-hidden="true"></div>
+
+<style is:global>
+  .ny-hello, .ny-decor { display: none; }
+
+  .new-year .top { position: relative; }
+  html.new-year .top-text > :not(.ny-decor) { position: relative; z-index: 2; }
+  html.new-year .top-text { padding: 100px 0 40px; }
+  .new-year .ny-decor { display: block; position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+  .new-year .ny-hello { display: inline-flex; align-items: center; gap: 9px; align-self: flex-start; margin: 0 0 18px; padding: 8px 18px 8px 12px; font: inherit; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.4; text-align: left; color: #ffe9b8; background: #2a4d37; border: 1px solid #d9ab4c; border-radius: 999px; cursor: pointer; }
+  .new-year .ny-hello svg { flex: none; }
+  .new-year .ny-hello:hover { background: #355f45; }
+  .new-year .ny-hello:focus-visible { outline: 3px solid #8fcf8a; outline-offset: 3px; }
+
+  /* Garland along the top edge */
+  .ny-garland { position: absolute; top: 0; left: 0; width: 100%; height: 110px; }
+  .ny-glow { animation: ny-twinkle 3.6s ease-in-out infinite; }
+  .ny-glow:nth-of-type(2) { animation-delay: -1.2s; }
+  .ny-glow:nth-of-type(3) { animation-delay: -2.4s; }
+  @keyframes ny-twinkle { 50% { opacity: .25; } }
+
+  /* Each flake is as tall as the header, so moving it by 100% crosses the whole header */
+  .ny-flake { position: absolute; top: 0; width: var(--size); height: 100%; animation: ny-fall linear infinite; }
+  .ny-flake::before { content: ''; position: absolute; top: -10px; width: var(--size); height: var(--size); border-radius: 50%; background: #fff; opacity: var(--fade); }
+  @keyframes ny-fall { to { transform: translate3d(var(--drift), calc(100% + 12px), 0); } }
+
+  .ny-bit { position: absolute; width: 11px; height: 11px; border-radius: 0 100% 0 100%; }
+  .ny-bit.round { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* Snow on the three greenhouse windows */
+  .new-year .arch::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 15px 0 -3px #f4f8f6; pointer-events: none; }
+
+  /* The round topic photos become baubles */
+  html.new-year .cats { padding-top: 16px; row-gap: 42px; }
+  .new-year .cats a { position: relative; transform-origin: 50% -20px; }
+  .new-year .cats a::before { content: ''; position: absolute; z-index: 1; top: -9px; left: calc(50% - 15px); width: 30px; height: 16px; border-radius: 5px 5px 3px 3px; background: linear-gradient(90deg, #a97824, #ffe29a 45%, #a97824); }
+  .new-year .cats a::after { content: ''; position: absolute; top: -23px; left: calc(50% - 8px); width: 16px; height: 16px; border: 3px solid #cf9f3f; border-radius: 50%; }
+  .new-year .cats .pic { position: relative; }
+  .new-year .cats .pic::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 24%, rgb(255 255 255 / .6), transparent 26%); box-shadow: inset -10px -12px 26px rgb(13 30 19 / .3); pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .new-year .cats a:hover { animation: ny-swing 1.1s ease-in-out; }
+  }
+  @keyframes ny-swing { 20% { transform: rotate(4deg); } 45% { transform: rotate(-3deg); } 70% { transform: rotate(1.5deg); } }
+
+  @media (max-width: 900px) {
+    .ny-garland g.ny-all { transform: scale(.72); }
+    html.new-year .top-text { padding: 84px 0 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ny-glow { animation: none; } }
+</style>
+
+<script>
+  const decor = document.querySelector('.ny-decor');
+  if (decor && document.documentElement.classList.contains('new-year')) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const colors = ['#ffd166', '#ff6b57', '#fff1cf'];
+    // The same "random" numbers every time, so the garland always looks the same
+    const rand = (n) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
+
+    // One swag of the garland, repeated across the header
+    const width = 320;
+    const sag = 36;
+    const at = (t) => ({ x: width * t, y: 6 + 4 * sag * t * (1 - t), angle: Math.atan((4 * sag * (1 - 2 * t)) / width) });
+    const needles = ['', ''];
+    for (let i = 0; i <= 110; i++) {
+      const p = at(i / 110);
+      for (const side of [1, -1]) {
+        const a = p.angle + side * (0.55 + 0.6 * rand(i * 2 + side));
+        const long = 9 + 7 * rand(i * 3 + side);
+        needles[i % 2] += `M${p.x.toFixed(1)} ${p.y.toFixed(1)}l${(Math.cos(a) * long).toFixed(1)} ${(Math.sin(a) * long).toFixed(1)}`;
+      }
+    }
+    const lights = [0.12, 0.3, 0.7, 0.88].map((t, i) => ({ ...at(t), color: i % 3 }));
+    const low = at(0.5);
+    const swag = (id, ball, shade) => `<g id="${id}">
+      <path d="M0 6Q${width / 2} ${6 + sag * 2} ${width} 6" stroke="#6b4f35" stroke-width="3" fill="none"/>
+      <path d="${needles[0]}" stroke="#4f9459" stroke-width="2" stroke-linecap="round"/>
+      <path d="${needles[1]}" stroke="#86bf83" stroke-width="1.6" stroke-linecap="round"/>
+      ${lights.map((l) => `<rect x="${l.x - 2.5}" y="${l.y + 3}" width="5" height="5" fill="#c9a24a"/><ellipse cx="${l.x}" cy="${l.y + 14}" rx="4.8" ry="7" fill="${colors[l.color]}"/>`).join('')}
+      <path d="M${low.x} ${low.y}v14" stroke="#d9ab4c" stroke-width="1.5"/>
+      <rect x="${low.x - 4}" y="${low.y + 12}" width="8" height="6" rx="1.5" fill="#d9ab4c"/>
+      <circle cx="${low.x}" cy="${low.y + 29}" r="12" fill="${ball}"/>
+      <path d="M${low.x - 11.5} ${low.y + 31}q11.5 7 23 0" stroke="${shade}" stroke-width="2.5" fill="none"/>
+      <circle cx="${low.x - 4}" cy="${low.y + 24.5}" r="3" fill="#fff" opacity=".65"/>
+      <g fill="#d6402f"><circle cx="-5" cy="9" r="5"/><circle cx="6" cy="8" r="5"/><circle cx="1" cy="16" r="5"/></g>
+    </g>`;
+    const spots = Array.from({ length: 13 }, (_, i) => i * width);
+    const glow = (c) => `<g class="ny-glow">${spots.map((x) => lights.filter((l) => l.color === c).map((l) => `<circle cx="${x + l.x}" cy="${l.y + 14}" r="19" fill="url(#ny-light-${c})"/>`).join('')).join('')}</g>`;
+    decor.innerHTML = `<svg class="ny-garland"><defs>
+      ${colors.map((c, i) => `<radialGradient id="ny-light-${i}"><stop stop-color="${c}" stop-opacity=".75"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}
+      ${swag('ny-red', '#d6402f', '#ffb3a6')}${swag('ny-gold', '#e0ad45', '#fff1cf')}
+    </defs><g class="ny-all">${spots.map((x, i) => `<use href="#${i % 2 ? 'ny-gold' : 'ny-red'}" x="${x}"/>`).join('')}<g>${colors.map((_, c) => glow(c)).join('')}</g></g></svg>`;
+
+    if (!calm) {
+      for (let i = 1; i <= 34; i++) {
+        const flake = document.createElement('i');
+        flake.className = 'ny-flake';
+        const time = 11 + 10 * rand(i * 5);
+        flake.style.cssText = `left:${(rand(i) * 100).toFixed(1)}%;--size:${(3 + 5 * rand(i * 7)).toFixed(1)}px;--fade:${(0.35 + 0.5 * rand(i * 11)).toFixed(2)};--drift:${Math.round(rand(i * 13) * 90 - 45)}px;animation-duration:${time.toFixed(1)}s;animation-delay:-${(time * rand(i * 17)).toFixed(1)}s`;
+        decor.append(flake);
+      }
+    }
+
+    // Leaf confetti from the greeting
+    const hello = document.querySelector('.ny-hello');
+    const burst = () => {
+      if (calm) return;
+      const from = hello.getBoundingClientRect();
+      const box = decor.getBoundingClientRect();
+      for (let i = 0; i < 44; i++) {
+        const bit = document.createElement('i');
+        bit.className = i % 3 ? 'ny-bit' : 'ny-bit round';
+        bit.style.cssText = `left:${from.left - box.left + from.width / 2}px;top:${from.top - box.top + from.height / 2}px;background:${[...colors, '#8fcf8a'][i % 4]}`;
+        decor.append(bit);
+        const x = (Math.random() - 0.5) * 620;
+        const up = -40 - Math.random() * 130;
+        const turn = Math.random() * 720 - 360;
+        bit.animate([
+          { transform: 'translate(0, 0)', opacity: 1, easing: 'cubic-bezier(.1, .7, .4, 1)' },
+          { transform: `translate(${x * 0.7}px, ${up}px) rotate(${turn / 2}deg)`, opacity: 1, offset: 0.35, easing: 'cubic-bezier(.5, 0, .8, .6)' },
+          { transform: `translate(${x}px, ${up + 330}px) rotate(${turn}deg)`, opacity: 0 },
+        ], { duration: 1700 + Math.random() * 1100 }).onfinish = () => bit.remove();
+      }
+    };
+    hello.addEventListener('click', burst);
+
+    // Countdown on December 31, greeting on the other days
+    const text = document.querySelector('.ny-text');
+    const now = new Date();
+    const happy = (year) => { text.textContent = `Happy ${year}! Let's get growing.`; };
+    if (now.getMonth() === 0) {
+      happy(now.getFullYear());
+      if (now.getDate() === 1) setTimeout(burst, 900);
+    } else if (now.getDate() === 31) {
+      const year = now.getFullYear() + 1;
+      const midnight = new Date(year, 0, 1).getTime();
+      const two = (n) => String(n).padStart(2, '0');
+      let timer = 0;
+      const tick = () => {
+        const left = Math.ceil((midnight - Date.now()) / 1000);
+        if (left <= 0) { clearInterval(timer); happy(year); burst(); return; }
+        text.textContent = `${year} is ${Math.floor(left / 3600)}h ${two(Math.floor(left / 60) % 60)}m ${two(left % 60)}s away`;
+      };
+      timer = setInterval(tick, 1000);
+      tick();
+    }
+  }
+</script>
