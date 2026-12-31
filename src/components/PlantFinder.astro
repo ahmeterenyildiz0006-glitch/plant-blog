@@ -1,0 +1,151 @@
+---
+// Three questions, one plant suggestion. Pet safety follows the ASPCA plant lists.
+---
+<div class="pf">
+  <form class="pf-form">
+    <fieldset>
+      <legend>Where will it live?</legend>
+      <div class="pf-options">
+        <label><input type="radio" name="light" value="low" /><span>A dim room</span></label>
+        <label><input type="radio" name="light" value="medium" checked /><span>Near a window</span></label>
+        <label><input type="radio" name="light" value="sun" /><span>A sunny sill</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>How do you look after plants?</legend>
+      <div class="pf-options">
+        <label><input type="radio" name="care" value="easy" checked /><span>I forget to water</span></label>
+        <label><input type="radio" name="care" value="keen" /><span>I enjoy looking after them</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Any cats or dogs at home?</legend>
+      <div class="pf-options">
+        <label><input type="radio" name="pets" value="yes" /><span>Yes</span></label>
+        <label><input type="radio" name="pets" value="no" checked /><span>No</span></label>
+      </div>
+    </fieldset>
+  </form>
+  <div class="pf-result" aria-live="polite">
+    <p>Turn on JavaScript to see your plant, or start with a <a href="/blog/pothos-care-guide">pothos</a>.</p>
+  </div>
+</div>
+
+<style is:global>
+  .pf { display: grid; grid-template-columns: 1fr 1.15fr; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .pf-form { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 32px 34px; }
+  .pf fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .pf legend { margin-bottom: 10px; padding: 0; font-weight: 700; }
+  .pf-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pf-options label { position: relative; cursor: pointer; }
+  .pf-options input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .pf-options span { display: block; padding: 9px 17px; font-weight: 600; line-height: 1.4; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); transition: background .15s; }
+  .pf-options label:hover span { border-color: var(--green); }
+  .pf-options input:checked + span { color: #fff; background: #2f6b3a; border-color: #2f6b3a; }
+  .pf-options input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 3px; }
+  .pf-result { display: flex; flex-direction: column; justify-content: center; padding: 30px 34px; background: var(--green-light); }
+  .pf-main { display: grid; grid-template-columns: 150px 1fr; gap: 26px; align-items: center; }
+  .pf-main > svg { width: 100%; }
+  .pf-lead { margin: 0; font-weight: 700; color: var(--green); }
+  .pf-main h3 { margin: 0 0 8px; font-size: 2rem; line-height: 1.15; }
+  .pf-main p.pf-why { min-height: 3.2em; margin: 0 0 14px; line-height: 1.55; }
+  .pf-facts { margin: 0 0 14px; }
+  .pf-facts div { display: grid; grid-template-columns: 58px 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid color-mix(in srgb, var(--green) 25%, transparent); line-height: 1.45; }
+  .pf-facts dt { color: var(--muted); }
+  .pf-facts dd { margin: 0; font-weight: 600; }
+  .pf-main a { font-weight: 700; }
+  .pf-main a:focus-visible, .pf-other:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  .pf-other { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding: 8px 18px 8px 10px; font: inherit; line-height: 1.35; text-align: left; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; cursor: pointer; }
+  .pf-other:hover { border-color: var(--green); }
+  .pf-other svg { flex: none; width: 46px; height: 46px; }
+  .pf-other b { color: var(--green); }
+  @media (prefers-reduced-motion: no-preference) {
+    .pf-main.new > svg { animation: pf-grow .5s cubic-bezier(.2, .8, .3, 1.2); transform-origin: 50% 95%; }
+  }
+  @keyframes pf-grow { from { transform: scale(.75); opacity: 0; } }
+  @media (max-width: 900px) { .pf { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .pf-form { gap: 18px; padding: 24px 20px; }
+    .pf-result { padding: 24px 20px; }
+    .pf-main { grid-template-columns: 92px 1fr; gap: 16px; align-items: start; }
+    .pf-main h3 { font-size: 1.6rem; }
+    .pf-facts, .pf-main a { grid-column: 1 / -1; }
+  }
+</style>
+
+<script>
+  const box = document.querySelector('.pf-result');
+  const form = document.querySelector('.pf-form');
+
+  // Drawings, in the same style as the plant on the category cards
+  const leaf = (x, y, rx, ry, turn, fill) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${turn} ${x} ${y})" fill="${fill}"/>`;
+  const fan = (turns, draw) => turns.map((t, i) => `<g transform="rotate(${t} 50 70)">${draw(i)}</g>`).join('');
+  const dark = '#2f6b3a';
+  const mid = '#4c9a56';
+  const pale = '#86bf83';
+  const pot = '<path d="M33 68h34l-4 27H37z" fill="#b5653a"/><path d="M31 65h38v7H31z" fill="#c97a4b"/>';
+  const shapes = {
+    trail: `<g fill="none" stroke="${dark}" stroke-width="2"><path d="M40 64C22 58 20 74 22 92"/><path d="M60 64C78 58 82 70 79 86"/><path d="M50 66V34"/></g>${pot}${[[38, 56, 11, 8, 30, mid], [62, 56, 11, 8, -30, dark], [50, 48, 12, 9, 0, pale], [39, 40, 11, 8, 35, dark], [62, 40, 11, 8, -35, mid], [50, 30, 9, 11, 0, mid], [24, 66, 8, 6, -50, dark], [18, 78, 8, 6, 20, mid], [26, 88, 8, 6, -20, pale], [77, 65, 8, 6, 50, mid], [83, 76, 8, 6, -20, dark], [76, 87, 8, 6, 20, pale]].map((l) => leaf(...l)).join('')}`,
+    sword: `${fan([-24, 22, -11, 12, 0], (i) => `<path d="M50 70C42 50 45 ${26 + i * -4} 50 ${16 - i * 2}C55 ${26 - i * 4} 58 50 50 70z" fill="${[dark, dark, mid, mid, pale][i]}"/><path d="M50 66V${26 - i * 2}" stroke="#dfe9a8" stroke-width="1.5"/>`)}${pot}`,
+    rosette: `${fan([-78, 78, -54, 54, -28, 28, 0], (i) => leaf(50, 50, 8, 17, 0, ['#5e9b86', '#5e9b86', '#74b09a', '#74b09a', '#8cc4ae', '#8cc4ae', '#a8d6c3'][i]))}${leaf(50, 60, 9, 10, 0, '#c9e6d9')}${pot}`,
+    frond: `${fan([-62, 62, -40, 40, -18, 18, 0], (i) => `<path d="M50 70V20" stroke="${i % 2 ? mid : dark}" stroke-width="2"/>${[24, 31, 38, 45, 52].map((y, k) => leaf(44 - k * 0.4, y, 7 + k * 0.4, 2.6, 28, i % 2 ? mid : dark) + leaf(56 + k * 0.4, y, 7 + k * 0.4, 2.6, -28, i % 2 ? pale : mid)).join('')}`)}${pot}`,
+    bush: `<path d="M50 72V22" stroke="${dark}" stroke-width="3"/>${[[50, 17, 8, 13, 0, mid], [35, 34, 15, 8, 28, mid], [32, 53, 17, 9, 22, mid], [65, 34, 15, 8, -28, dark], [68, 53, 17, 9, -22, dark]].map((l) => leaf(...l)).join('')}${pot}`,
+    bloom: `<path d="M50 68C48 44 52 24 74 18" stroke="${dark}" stroke-width="2.5" fill="none"/><path d="M50 68C50 48 44 34 28 30" stroke="${dark}" stroke-width="2.5" fill="none"/>${leaf(33, 62, 17, 6, 18, dark)}${leaf(67, 62, 17, 6, -18, mid)}${[[74, 18], [61, 25], [53, 39], [28, 30], [40, 36]].map(([x, y]) => [0, 72, 144, 216, 288].map((t) => `<g transform="rotate(${t} ${x} ${y})">${leaf(x, y - 5.5, 3.8, 5.2, 0, '#e58fb0')}</g>`).join('') + `<circle cx="${x}" cy="${y}" r="2.6" fill="#f6d77a"/>`).join('')}${pot}`,
+  };
+  const draw = (shape) => `<svg viewBox="0 0 100 100" aria-hidden="true">${shapes[shape]}</svg>`;
+
+  const gift = '/blog/valentines-day-plants';
+  const herbs = '/blog/how-to-grow-herbs-indoors';
+  const water = ['See how often to water', '/tools/watering-calculator'];
+  const plants = {
+    snake: ['Snake plant', 'sword', 'Tough and tidy. It puts up with dim corners and long gaps between waterings.', 'Low to bright', 'When the soil is dry all the way down', false, ...water],
+    pothos: ['Pothos', 'trail', 'A fast, forgiving vine that looks good on any shelf.', 'Bright, indirect; tolerates low', 'When the top 1–2 inches are dry', false, 'Read the pothos guide', '/blog/pothos-care-guide'],
+    palm: ['Parlor palm', 'frond', 'A soft, leafy palm that stays small and copes with lower light.', 'Low to medium', 'When the top inch is dry', true, ...water],
+    spider: ['Spider plant', 'frond', 'Hard to upset, and it makes baby plants that you can pot up and share.', 'Medium to bright, indirect', 'When the top inch is dry', true, ...water],
+    lily: ['Peace lily', 'bush', 'It droops to tell you it is thirsty. More light brings more white flowers.', 'Low to medium', 'When the top inch is dry', false, ...water],
+    heart: ['Heartleaf philodendron', 'trail', 'Long vines of heart-shaped leaves, and very little fuss.', 'Medium; tolerates low', 'When the top 1–2 inches are dry', false, 'See how to care for it', gift],
+    prayer: ['Prayer plant', 'bush', 'Its patterned leaves fold up at night. It likes damp soil and humid air.', 'Low to medium', 'When the surface starts to feel dry', true, ...water],
+    calathea: ['Calathea', 'bush', 'Grown for its striking leaves. It rewards steady watering and humid air.', 'Medium, indirect', 'When the surface starts to feel dry', true, ...water],
+    hoya: ['Sweetheart hoya', 'trail', 'Thick, heart-shaped leaves that store water, so it forgives a missed week.', 'Bright, indirect', 'When most of the soil is dry', true, 'See how to care for it', gift],
+    monstera: ['Monstera', 'bush', 'Big, dramatic leaves. Give it space and something to climb.', 'Bright, indirect', 'When the top 1–2 inches are dry', false, ...water],
+    anthurium: ['Anthurium', 'bloom', 'Glossy, heart-shaped blooms that last for weeks at a time.', 'Bright, indirect', 'When the top inch is dry', false, 'See how to care for it', gift],
+    orchid: ['Moth orchid', 'bloom', 'Elegant flowers that can last for a couple of months or more.', 'Bright, indirect', 'When the bark is almost dry', true, 'See how to care for it', gift],
+    violet: ['African violet', 'bloom', 'Small enough for a desk, and it can bloom several times a year.', 'Bright, indirect', 'When the surface dries; keep the leaves dry', true, 'See how to care for it', gift],
+    jade: ['Jade plant', 'bush', 'A chunky little succulent tree that can live for decades.', 'Direct sun', 'When the soil is completely dry', false, ...water],
+    aloe: ['Aloe vera', 'sword', 'Happy in the sun and happy to be forgotten.', 'Bright, with some direct sun', 'When the soil is completely dry', false, ...water],
+    echeveria: ['Echeveria', 'rosette', 'A neat rosette that looks like a rose carved from stone.', 'Direct sun', 'When the soil is completely dry', true, 'See how to care for it', gift],
+    thyme: ['Thyme', 'bush', 'A tiny herb for a narrow sill. Snip little and often.', 'Direct sun', 'When the soil has dried out slightly', true, 'Read the herb guide', herbs],
+    basil: ['Basil', 'bush', 'Fast, fragrant and ready for dinner. Pick often to keep it bushy.', 'Direct sun', 'Before the soil dries out fully', true, 'Read the herb guide', herbs],
+    rose: ['Miniature rose', 'bloom', 'Real roses on a windowsill, and it can move outside after the last frost.', 'At least 6 hours of direct sun', 'When the surface feels dry', true, 'See how to care for it', gift],
+    rosemary: ['Rosemary', 'bush', 'Woody and fragrant. Give it the brightest spot you have.', 'As much sun as you can', 'When the soil has dried out a little', true, 'Read the herb guide', herbs],
+  };
+  // Light, care, pets → the best match and a second choice
+  const picks = {
+    'low easy no': ['snake', 'pothos'], 'low easy yes': ['palm', 'spider'],
+    'low keen no': ['lily', 'heart'], 'low keen yes': ['prayer', 'calathea'],
+    'medium easy no': ['pothos', 'heart'], 'medium easy yes': ['spider', 'hoya'],
+    'medium keen no': ['monstera', 'anthurium'], 'medium keen yes': ['orchid', 'violet'],
+    'sun easy no': ['jade', 'aloe'], 'sun easy yes': ['echeveria', 'thyme'],
+    'sun keen no': ['basil', 'rose'], 'sun keen yes': ['rosemary', 'basil'],
+  };
+
+  const show = ([first, second], animate) => {
+    const [name, shape, why, light, soil, safe, link, href] = plants[first];
+    box.innerHTML = `<div class="pf-main${animate ? ' new' : ''}">${draw(shape)}
+      <div><p class="pf-lead">Try this one</p><h3>${name}</h3><p class="pf-why">${why}</p>
+      <dl class="pf-facts"><div><dt>Light</dt><dd>${light}</dd></div><div><dt>Water</dt><dd>${soil}</dd></div><div><dt>Pets</dt><dd>${safe ? 'Non-toxic to cats and dogs' : 'Toxic to cats and dogs'}</dd></div></dl>
+      <a href="${href}">${link}</a></div></div>
+      <button type="button" class="pf-other">${draw(plants[second][1])}<span>Also a good match:<br /><b>${plants[second][0]}</b></span></button>`;
+    box.querySelector('.pf-other').addEventListener('click', () => {
+      show([second, first], true);
+      box.querySelector('.pf-other').focus();
+    });
+  };
+  const update = (animate) => {
+    const answers = new FormData(form);
+    show(picks[`${answers.get('light')} ${answers.get('care')} ${answers.get('pets')}`], animate);
+  };
+  form.addEventListener('change', () => update(true));
+  form.addEventListener('submit', (e) => e.preventDefault());
+  update(false);
+</script>

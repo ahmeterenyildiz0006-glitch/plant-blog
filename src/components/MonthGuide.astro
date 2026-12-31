@@ -1,0 +1,87 @@
+---
+// Garden jobs for the current month. The texts are in src/months.json.
+import months from '../months.json';
+const now = new Date().getMonth();
+---
+<div class="mo">
+  <div class="mo-side">
+    <svg class="mo-leaf" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 98C46 70 48 40 50 6" stroke="#4c9a56" stroke-width="3" fill="none" /><g fill="#2f6b3a"><ellipse cx="33" cy="30" rx="17" ry="8" transform="rotate(28 33 30)" /><ellipse cx="67" cy="42" rx="17" ry="8" transform="rotate(-28 67 42)" /><ellipse cx="31" cy="56" rx="19" ry="9" transform="rotate(24 31 56)" /><ellipse cx="69" cy="70" rx="19" ry="9" transform="rotate(-24 69 70)" /></g></svg>
+    <p class="mo-label">This month</p>
+    <div class="mo-names">
+      {months.map((m, i) => <h3 class:list={['mo-name', { on: i === now }]}>{m.name}</h3>)}
+    </div>
+    <div class="mo-nav">
+      <button type="button" aria-label="Previous month"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+      <button type="button" aria-label="Next month"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+    </div>
+  </div>
+  <div class="mo-lists" aria-live="polite">
+    {months.map((m, i) => (
+      <ul class:list={['mo-list', { on: i === now }]}>
+        {m.tasks.map((t) => (
+          <li>
+            <strong>{t.where}</strong>
+            <span>{t.text}</span>
+            {t.href && <a href={t.href}>{t.link}</a>}
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>
+
+<style>
+  .mo { display: grid; grid-template-columns: 270px 1fr; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .mo-side { position: relative; overflow: clip; display: flex; flex-direction: column; justify-content: center; padding: 28px 30px; color: #f7f5ef; background: #1d3a28; }
+  .mo-side > :not(.mo-leaf) { position: relative; }
+  .mo-leaf { position: absolute; right: -34px; bottom: -26px; width: 170px; opacity: .55; transform: rotate(14deg); }
+  .mo-label { margin: 0; font-weight: 700; color: #f6d77a; }
+  .mo-label.off { visibility: hidden; }
+  /* All months share one grid cell, so the height stays the same when they change */
+  .mo-names, .mo-lists { display: grid; }
+  .mo-name { grid-area: 1 / 1; visibility: hidden; margin: 2px 0 18px; font-size: 2.3rem; line-height: 1.15; }
+  .mo-list { grid-area: 1 / 1; visibility: hidden; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 30px 0; list-style: none; }
+  .mo-name.on, .mo-list.on { visibility: visible; }
+  .mo-list li { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 0 26px; }
+  .mo-list li + li { border-left: 1px solid var(--border); }
+  .mo-list strong { color: var(--green); }
+  .mo-list span { line-height: 1.5; }
+  .mo-list a { margin-top: auto; padding-top: 8px; font-weight: 700; }
+  .mo-list a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  .mo-nav { display: flex; gap: 10px; }
+  .mo-nav button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: #1d3a28; background: #f7f5ef; border: 0; border-radius: 50%; cursor: pointer; }
+  .mo-nav button:hover { background: #cfe6cb; }
+  .mo-nav button:focus-visible { outline: 3px solid #8fcf8a; outline-offset: 3px; }
+  @media (max-width: 900px) {
+    .mo { grid-template-columns: 1fr; }
+    .mo-side { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 18px 20px; }
+    .mo-label { grid-column: 1; }
+    .mo-names { grid-column: 1; }
+    .mo-name { margin: 0; font-size: 1.9rem; }
+    .mo-nav { grid-column: 2; grid-row: 1 / span 2; }
+    .mo-leaf { right: 70px; }
+  }
+  @media (max-width: 700px) {
+    .mo-list { grid-template-columns: 1fr; align-content: start; padding: 4px 20px; }
+    .mo-list li { padding: 16px 0; }
+    .mo-list li + li { border-left: 0; border-top: 1px solid var(--border); }
+    .mo-list a { margin-top: 0; padding-top: 2px; }
+  }
+</style>
+
+<script>
+  const names = [...document.querySelectorAll('.mo-name')];
+  const lists = [...document.querySelectorAll('.mo-list')];
+  const today = new Date().getMonth();
+  let month = today;
+  const show = (n) => {
+    month = (n + 12) % 12;
+    names.forEach((el, i) => el.classList.toggle('on', i === month));
+    lists.forEach((el, i) => el.classList.toggle('on', i === month));
+    document.querySelector('.mo-label').classList.toggle('off', month !== today);
+  };
+  show(today);
+  const [back, next] = document.querySelectorAll('.mo-nav button');
+  back.addEventListener('click', () => show(month - 1));
+  next.addEventListener('click', () => show(month + 1));
+</script>
