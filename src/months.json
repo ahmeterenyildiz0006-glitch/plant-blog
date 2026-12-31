@@ -1,0 +1,98 @@
+[
+  {
+    "name": "January",
+    "tasks": [
+      { "where": "Indoors", "text": "Move houseplants to your brightest window and water them less often.", "link": "Winter houseplant care", "href": "/blog/winter-houseplant-care" },
+      { "where": "Outdoors", "text": "Check stored bulbs and tubers, and throw out any that feel soft." },
+      { "where": "Plan ahead", "text": "Order seeds early, while the choice is still good." }
+    ]
+  },
+  {
+    "name": "February",
+    "tasks": [
+      { "where": "Indoors", "text": "Give a plant instead of cut flowers. It lasts a lot longer.", "link": "Valentine's Day plants", "href": "/blog/valentines-day-plants" },
+      { "where": "Outdoors", "text": "Prune shrubs that bloom in summer on new growth, before their buds open." },
+      { "where": "Plan ahead", "text": "Sketch your beds and paths before the busy season starts.", "link": "Small backyard layouts", "href": "/blog/small-backyard-garden-layout" }
+    ]
+  },
+  {
+    "name": "March",
+    "tasks": [
+      { "where": "Indoors", "text": "Repot plants with roots that circle the pot. Go up just 1–2 inches in width." },
+      { "where": "Outdoors", "text": "Cut back last year's dead stems as new shoots appear." },
+      { "where": "Plan ahead", "text": "Start tomato seeds indoors, 6–8 weeks before your last frost." }
+    ]
+  },
+  {
+    "name": "April",
+    "tasks": [
+      { "where": "Indoors", "text": "Start feeding houseplants again once you see new leaves." },
+      { "where": "Outdoors", "text": "Sow cool-season crops such as lettuce, peas and radishes." },
+      { "where": "Plan ahead", "text": "Choose compact plants for the front of the house.", "link": "Front yard garden ideas", "href": "/blog/small-front-yard-garden-ideas" }
+    ]
+  },
+  {
+    "name": "May",
+    "tasks": [
+      { "where": "Indoors", "text": "Take pothos cuttings. They root faster now that it's warm.", "link": "Pothos care guide", "href": "/blog/pothos-care-guide" },
+      { "where": "Outdoors", "text": "Plant tomatoes, basil and summer flowers after your last frost." },
+      { "where": "Plan ahead", "text": "Fill your balcony pots and railing planters.", "link": "Balcony garden ideas", "href": "/blog/balcony-garden-ideas" }
+    ]
+  },
+  {
+    "name": "June",
+    "tasks": [
+      { "where": "Indoors", "text": "Check the soil more often as the days get hotter.", "link": "Watering calculator", "href": "/tools/watering-calculator" },
+      { "where": "Outdoors", "text": "Spread 2–3 inches of mulch, and keep it away from the stems." },
+      { "where": "Plan ahead", "text": "Trim boxwood topiary once its spring growth has filled in.", "link": "Small topiary ideas", "href": "/blog/small-topiary-ideas" }
+    ]
+  },
+  {
+    "name": "July",
+    "tasks": [
+      { "where": "Indoors", "text": "Move plants back from windows that get harsh afternoon sun." },
+      { "where": "Outdoors", "text": "Water deeply in the morning. Pots may need a drink every day." },
+      { "where": "Plan ahead", "text": "Pinch basil often, so that it keeps making new leaves.", "link": "Herb guide", "href": "/blog/how-to-grow-herbs-indoors" }
+    ]
+  },
+  {
+    "name": "August",
+    "tasks": [
+      { "where": "Indoors", "text": "Look under the leaves for spider mites. They love hot, dry weather." },
+      { "where": "Outdoors", "text": "Keep picking beans, zucchini and tomatoes to get more of them." },
+      { "where": "Plan ahead", "text": "Sow lettuce, spinach and radishes for a fall harvest." }
+    ]
+  },
+  {
+    "name": "September",
+    "tasks": [
+      { "where": "Indoors", "text": "Bring houseplants back inside before nights drop below 50°F." },
+      { "where": "Outdoors", "text": "Plant shrubs and perennials while the soil is still warm." },
+      { "where": "Plan ahead", "text": "Buy tulip and daffodil bulbs before the best ones sell out." }
+    ]
+  },
+  {
+    "name": "October",
+    "tasks": [
+      { "where": "Indoors", "text": "Give your Christmas cactus long, dark nights to help it set buds.", "link": "Christmas cactus care", "href": "/blog/christmas-cactus-care" },
+      { "where": "Outdoors", "text": "Plant spring bulbs before the ground freezes." },
+      { "where": "Plan ahead", "text": "Shred fallen leaves and save them for mulch." }
+    ]
+  },
+  {
+    "name": "November",
+    "tasks": [
+      { "where": "Indoors", "text": "Water less often as growth slows down.", "link": "How often to water", "href": "/blog/how-often-to-water-houseplants" },
+      { "where": "Outdoors", "text": "Drain your hoses, and store pots that could crack in a freeze." },
+      { "where": "Plan ahead", "text": "Pot up amaryllis bulbs for flowers in the middle of winter." }
+    ]
+  },
+  {
+    "name": "December",
+    "tasks": [
+      { "where": "Indoors", "text": "Keep leaves off cold glass, and pots away from heaters.", "link": "Winter houseplant care", "href": "/blog/winter-houseplant-care" },
+      { "where": "Outdoors", "text": "Cut a few evergreen branches to decorate your home.", "link": "Natural decorating ideas", "href": "/blog/natural-christmas-tree-decorating-ideas" },
+      { "where": "Plan ahead", "text": "Write down what grew well this year, and what didn't." }
+    ]
+  }
+]
